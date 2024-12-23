@@ -22,6 +22,7 @@ Plug 'vim-test/vim-test'                         " Plugin base para correr tests
 Plug 'nvim-lua/plenary.nvim'                     " Dependencia requerida
 Plug 'nvim-neotest/nvim-nio'                     " Dependencia requerida
 Plug 'rmagatti/auto-session'                     " Gestión de sesiones
+Plug 'tpope/vim-fugitive'                        " Herramientas de Git
 
 call plug#end()
 
@@ -96,7 +97,8 @@ colorscheme vscode
 nnoremap <C-b> :NvimTreeToggle<CR>                                              " Abrir/cerrar nvim-tree (Ctrl + b)
 nnoremap <Char-241> :ToggleTerminal<CR>                                         " Abrir consola inferior (Ctrl + ñ)
 nnoremap <leader>tt :lua require("neotest").run.run()<CR>                       " Correr el test actual
-nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo
+nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo                                              " Hacer push
+nnoremap <leader>gd :Gdiffsplit<CR>                                             " Ver git diff en ventana
 
 " Buscar archivos (Ctrl + t)
 nnoremap <C-t> :Telescope find_files<CR>
