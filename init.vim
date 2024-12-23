@@ -97,7 +97,7 @@ colorscheme vscode
 nnoremap <C-b> :NvimTreeToggle<CR>                                              " Abrir/cerrar nvim-tree (Ctrl + b)
 nnoremap <Char-241> :ToggleTerminal<CR>                                         " Abrir consola inferior (Ctrl + ñ)
 nnoremap <leader>tt :lua require("neotest").run.run()<CR>                       " Correr el test actual
-nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo                                              " Hacer push
+nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo
 nnoremap <leader>gd :Gdiffsplit<CR>                                             " Ver git diff en ventana
 
 " Buscar archivos (Ctrl + t)
