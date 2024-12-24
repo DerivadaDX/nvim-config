@@ -87,14 +87,16 @@ filetype plugin indent on                        " Habilitar detección automát
 " ==============================
 "     Esquema de colores
 " ==============================
-set background=dark
-colorscheme vscode
+set background=dark                              " Configurar esquema de colores oscuro
+colorscheme vscode                               " Definir esquema de colores
+set colorcolumn=120                              " Setea una línea vertical en la columna 120
+:highlight ColorColumn guibg=#404040             " Resaltar la columna de los 120 caracteres
 
 
 " ==============================
 "     Atajos/Remapeos
 " ==============================
-nnoremap <C-b> :NvimTreeToggle<CR>                                              " Abrir/cerrar nvim-tree (Ctrl + b)
+nnoremap <C-n> :NvimTreeToggle<CR>                                              " Abrir/cerrar nvim-tree (Ctrl + b)
 nnoremap <Char-241> :ToggleTerminal<CR>                                         " Abrir consola inferior (Ctrl + ñ)
 nnoremap <leader>tt :lua require("neotest").run.run()<CR>                       " Correr el test actual
 nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo
