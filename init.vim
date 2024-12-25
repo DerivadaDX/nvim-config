@@ -23,6 +23,7 @@ Plug 'nvim-lua/plenary.nvim'                     " Dependencia requerida
 Plug 'nvim-neotest/nvim-nio'                     " Dependencia requerida
 Plug 'rmagatti/auto-session'                     " Gestión de sesiones
 Plug 'tpope/vim-fugitive'                        " Herramientas de Git
+Plug 'matze/vim-move'                            " Mover líneas y bloques de texto
 
 call plug#end()
 
