@@ -34,3 +34,4 @@ vim.api.nvim_create_user_command('VerPdf', function()
   local cmd = string.format('brave --incognito %s', vim.fn.shellescape(filepath))
   vim.fn.execute('!' .. cmd)
 end, {})
+
