@@ -16,11 +16,6 @@ Plug 'lukas-reineke/indent-blankline.nvim'       " Muestra guías de indentació
 Plug 'nvim-lualine/lualine.nvim'                 " Muestra una barra de estado
 Plug 'nvim-telescope/telescope.nvim'             " Búsqueda avanzada
 Plug 'nvim-lua/plenary.nvim'                     " Dependencia para Telescope
-Plug 'nvim-neotest/neotest'                      " Core de Neotest
-Plug 'nvim-neotest/neotest-vim-test'             " Adaptador para vim-test
-Plug 'vim-test/vim-test'                         " Plugin base para correr tests
-Plug 'nvim-lua/plenary.nvim'                     " Dependencia requerida
-Plug 'nvim-neotest/nvim-nio'                     " Dependencia requerida
 Plug 'rmagatti/auto-session'                     " Gestión de sesiones
 Plug 'tpope/vim-fugitive'                        " Herramientas de Git
 Plug 'matze/vim-move'                            " Mover líneas y bloques de texto
@@ -32,29 +27,28 @@ call plug#end()
 " ==============================
 "    Configuraciones por Lua
 " ==============================
-let mapleader = " "
+let mapleader = ' '
 
 " Vim
-lua require("config.diagnostic")
-lua require("config.sessionoptions")
+lua require('config.diagnostic')
+lua require('config.sessionoptions')
 
 " Plugins
-lua require("config.nvimtree")
-lua require("config.treesitter")
-lua require("config.mason-lsp")
-lua require("config.indent-blankline")
-lua require("config.lualine")
-lua require("config.telescope")
-lua require("config.neotest")
-lua require("config.auto-session")
-lua require("config.vim-visual-multi")
+lua require('config.nvimtree')
+lua require('config.treesitter')
+lua require('config.mason-lsp')
+lua require('config.indent-blankline')
+lua require('config.lualine')
+lua require('config.telescope')
+lua require('config.auto-session')
+lua require('config.vim-visual-multi')
 
 
 " ==============================
 "     Comandos personalizados
 " ==============================
-lua require("commands.pdf-utils")
-lua require("commands.toggle-terminal")
+lua require('commands.pdf-utils')
+lua require('commands.toggle-terminal')
 
 
 " ==============================
@@ -99,16 +93,24 @@ set colorcolumn=120                              " Setea una línea vertical en 
 " ==============================
 "     Atajos/Remapeos
 " ==============================
-nnoremap <C-n> :NvimTreeToggle<CR>                                              " Abrir/cerrar nvim-tree (Ctrl + b)
-nnoremap <Char-241> :ToggleTerminal<CR>                                         " Abrir consola inferior (Ctrl + ñ)
-nnoremap <leader>tt :lua require("neotest").run.run()<CR>                       " Correr el test actual
-nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo
-nnoremap <leader>gd :Gdiffsplit<CR>                                             " Ver git diff en ventana
-nnoremap <leader>r :Lspsaga rename<CR>                                          " Renombrar símbolo
-nnoremap <leader>ca :Lspsaga code_action<CR>                                    " Acciones de código
 
-" Buscar archivos (Ctrl + t)
+" Abrir/cerrar nvim-tree
+nnoremap <C-n> :NvimTreeToggle<CR>
+
+" Abrir consola inferior (Ctrl + ñ)
+nnoremap <Char-241> :ToggleTerminal<CR>
+
+" Ver git diff en ventana
+nnoremap <leader>gd :Gdiffsplit<CR>
+
+" Renombrar símbolo
+nnoremap <leader>r :Lspsaga rename<CR>
+
+" Acciones de código
+nnoremap <leader>ca :Lspsaga code_action<CR>
+
+" Buscar archivos
 nnoremap <C-t> :Telescope find_files<CR>
 
-" Buscar texto en el proyecto (Ctrl + f)
+" Buscar texto en el proyecto
 nnoremap <C-f> :Telescope live_grep<CR>

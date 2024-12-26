@@ -1,5 +1,5 @@
-require("neotest").setup({
+require('neotest').setup({
   adapters = {
-    require("neotest-vim-test"),
+    require('neotest-vim-test'),
   },
 })

@@ -5,4 +5,4 @@ vim.diagnostic.config({
   update_in_insert = false,
 })
 
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { noremap = true, silent = true })

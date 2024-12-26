@@ -3,6 +3,6 @@ require('auto-session').setup {
   auto_save = false,
   auto_restore = false,
   auto_restore_last_session = false,
-  log_level = "info",
-  suppressed_dirs = { "~/", "/" },
+  log_level = 'info',
+  suppressed_dirs = { '~/', '/' },
 }

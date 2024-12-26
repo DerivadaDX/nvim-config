@@ -1,16 +1,16 @@
-require("telescope").setup {
+require('telescope').setup {
   defaults = {
     mappings = {
       i = {
-        ["<C-u>"] = false,
-        ["<C-d>"] = false,
+        ['<C-u>'] = false,
+        ['<C-d>'] = false,
       },
     },
     file_ignore_patterns = {
-	  "node_modules",
-	  "%.git/",
-	  "latex",
-	},
+      'node_modules',
+      '%.git/',
+      'latex',
+    },
   },
   pickers = {
     find_files = {
