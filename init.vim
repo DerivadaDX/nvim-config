@@ -63,15 +63,12 @@ set clipboard=unnamedplus                        " Usar el portapapeles del sist
 set termguicolors                                " Habilitar soporte para colores verdaderos
 set splitright                                   " Abrir divisiones verticales nuevas a la derecha
 set splitbelow                                   " Abrir divisiones horizontales nuevas abajo
-set noequalalways                                " Mantener tamaños de ventanas al abrir o cerrar nuevas
 set list                                         " Mostrar caracteres no imprimibles
 set listchars=tab:→\ ,trail:·                    " Configurar visualización de tabulaciones y espacios finales
 
-autocmd WinEnter * setlocal winfixheight         " Fijar altura de la ventana actual para evitar redimensionamiento
-autocmd WinEnter * setlocal winfixwidth          " Fijar ancho de la ventana actual para evitar redimensionamiento
-
 syntax on                                        " Habilitar resaltado de sintaxis
 filetype plugin indent on                        " Habilitar detección automática de tipo de archivo
+autocmd WinEnter * setlocal winfixheight         " Fijar altura de la ventana actual para evitar redimensionamiento
 
 
 " ==============================
