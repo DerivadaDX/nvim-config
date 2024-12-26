@@ -102,6 +102,8 @@ nnoremap <Char-241> :ToggleTerminal<CR>                                         
 nnoremap <leader>tt :lua require("neotest").run.run()<CR>                       " Correr el test actual
 nnoremap <leader>tf :lua require("neotest").run.run(vim.fn.expand("%"))<CR>     " Correr todos los tests del archivo
 nnoremap <leader>gd :Gdiffsplit<CR>                                             " Ver git diff en ventana
+nnoremap <leader>r :Lspsaga rename<CR>                                          " Renombrar símbolo
+nnoremap <leader>ca :Lspsaga code_action<CR>                                    " Acciones de código
 
 " Buscar archivos (Ctrl + t)
 nnoremap <C-t> :Telescope find_files<CR>
