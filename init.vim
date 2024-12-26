@@ -114,3 +114,4 @@ nnoremap <C-t> :Telescope find_files<CR>
 
 " Buscar texto en el proyecto
 nnoremap <C-f> :Telescope live_grep<CR>
+
