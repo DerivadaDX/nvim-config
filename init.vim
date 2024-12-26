@@ -64,10 +64,6 @@ set termguicolors                                " Habilitar soporte para colore
 set splitright                                   " Abrir divisiones verticales nuevas a la derecha
 set splitbelow                                   " Abrir divisiones horizontales nuevas abajo
 set noequalalways                                " Mantener tamaños de ventanas al abrir o cerrar nuevas
-set shell=C:/PROGRA~1/Git/bin/bash.exe           " Configurar Git Bash como shell predeterminado
-set shellcmdflag=-c                              " Flag para ejecutar comandos en el shell configurado
-set shellquote=                                  " No usar comillas adicionales al invocar comandos
-set shellxquote=                                 " No usar comillas externas al invocar comandos
 set list                                         " Mostrar caracteres no imprimibles
 set listchars=tab:→\ ,trail:·                    " Configurar visualización de tabulaciones y espacios finales
 

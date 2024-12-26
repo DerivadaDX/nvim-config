@@ -17,7 +17,7 @@ function ToggleTerminal()
     end
   else
     vim.cmd('10split')
-    vim.cmd('terminal')
+    vim.cmd('terminal C:\\PROGRA~1\\Git\\bin\\bash.exe')
   end
 end
 
