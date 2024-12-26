@@ -2,8 +2,8 @@ function ToggleTerminal()
   local has_terminal = false
 
   for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-    local buftype = vim.bo[bufnr].buftype or "undefined"
-    if buftype == "terminal" then
+    local buftype = vim.bo[bufnr].buftype or 'undefined'
+    if buftype == 'terminal' then
       has_terminal = true
       break
     end
@@ -11,13 +11,13 @@ function ToggleTerminal()
 
   if has_terminal then
     for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.bo[bufnr].buftype == "terminal" then
+      if vim.bo[bufnr].buftype == 'terminal' then
         vim.api.nvim_buf_delete(bufnr, {force = true})
       end
     end
   else
-    vim.cmd("10split")
-    vim.cmd("terminal")
+    vim.cmd('10split')
+    vim.cmd('terminal')
   end
 end
 
