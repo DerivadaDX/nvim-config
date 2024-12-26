@@ -87,11 +87,14 @@ set colorcolumn=120                              " Setea una línea vertical en 
 "     Atajos/Remapeos
 " ==============================
 
-" Abrir/cerrar nvim-tree
-nnoremap <C-n> :NvimTreeToggle<CR>
-
 " Abrir consola inferior (Ctrl + ñ)
 nnoremap <Char-241> :ToggleTerminal<CR>
+
+" Seleccionar todo el texto
+nnoremap <C-a> ggVG
+
+" Abrir/cerrar nvim-tree
+nnoremap <C-n> :NvimTreeToggle<CR>
 
 " Ver git diff en ventana
 nnoremap <leader>gd :Gdiffsplit<CR>
