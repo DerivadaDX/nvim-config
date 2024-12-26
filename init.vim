@@ -97,7 +97,7 @@ nnoremap <C-n> :NvimTreeToggle<CR>
 nnoremap <leader>gd :Gdiffsplit<CR>
 
 " Renombrar símbolo
-nnoremap <leader>r :Lspsaga rename<CR>
+nnoremap <leader>rn :Lspsaga rename<CR>
 
 " Acciones de código
 nnoremap <leader>ca :Lspsaga code_action<CR>
@@ -108,3 +108,8 @@ nnoremap <C-t> :Telescope find_files<CR>
 " Buscar texto en el proyecto
 nnoremap <C-f> :Telescope live_grep<CR>
 
+" Buscar símbolos en el documento
+nnoremap <leader>ds :Telescope lsp_document_symbols<CR>
+
+" Buscar símbolos en el proyecto
+nnoremap <leader>ws :Telescope lsp_workspace_symbols<CR>
