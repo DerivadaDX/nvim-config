@@ -1,4 +1,4 @@
-require('ibl').setup {
+require('ibl').setup({
   indent = {
     char = '│',
   },
@@ -6,4 +6,5 @@ require('ibl').setup {
     show_start = true,
     show_end = true,
   },
-}
+})
+

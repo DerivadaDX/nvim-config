@@ -6,3 +6,4 @@ vim.diagnostic.config({
 })
 
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { noremap = true, silent = true })
+
