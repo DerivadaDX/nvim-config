@@ -16,7 +16,6 @@ Plug 'lukas-reineke/indent-blankline.nvim'       " Muestra guías de indentació
 Plug 'nvim-lualine/lualine.nvim'                 " Muestra una barra de estado
 Plug 'nvim-telescope/telescope.nvim'             " Búsqueda avanzada
 Plug 'nvim-lua/plenary.nvim'                     " Dependencia para Telescope
-Plug 'rmagatti/auto-session'                     " Gestión de sesiones
 Plug 'tpope/vim-fugitive'                        " Herramientas de Git
 Plug 'matze/vim-move'                            " Mover líneas y bloques de texto
 Plug 'mg979/vim-visual-multi'                    " Múltiples cursores
@@ -31,7 +30,6 @@ let mapleader = ' '
 
 " Vim
 lua require('config.diagnostic')
-lua require('config.sessionoptions')
 
 " Plugins
 lua require('config.nvimtree')
@@ -40,7 +38,6 @@ lua require('config.mason-lsp')
 lua require('config.indent-blankline')
 lua require('config.lualine')
 lua require('config.telescope')
-lua require('config.auto-session')
 lua require('config.vim-visual-multi')
 
 
