@@ -4,7 +4,7 @@ local function get_output_directory()
   return path
 end
 
-vim.api.nvim_create_user_command('CompilarPdf', function()
+local function compilar_pdf_de_archivo_actual()
   local extension = vim.fn.expand('%:e')
   if extension ~= 'tex' then
     print('El archivo actual no es un archivo .tex')
@@ -20,9 +20,9 @@ vim.api.nvim_create_user_command('CompilarPdf', function()
   )
   vim.fn.execute('!' .. cmd)
   print('Archivo compilado en: ' .. output_directory)
-end, {})
+end
 
-vim.api.nvim_create_user_command('VerPdf', function()
+local function ver_pdf_de_archivo_actual()
   local extension = vim.fn.expand('%:e')
   if extension ~= 'tex' then
     print('El archivo actual no es un archivo .tex')
@@ -33,5 +33,8 @@ vim.api.nvim_create_user_command('VerPdf', function()
   local filepath = get_output_directory() .. '\\' .. filename .. '.pdf'
   local cmd = string.format('brave --incognito %s', vim.fn.shellescape(filepath))
   vim.fn.execute('!' .. cmd)
-end, {})
+end
+
+vim.api.nvim_create_user_command('CompilarPdf', compilar_pdf_de_archivo_actual, {})
+vim.api.nvim_create_user_command('VerPdf', ver_pdf_de_archivo_actual, {})
 

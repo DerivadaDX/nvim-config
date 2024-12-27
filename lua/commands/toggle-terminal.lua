@@ -1,4 +1,4 @@
-function ToggleTerminal()
+local function toggle_terminal()
   local has_terminal = false
 
   for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
@@ -21,7 +21,7 @@ function ToggleTerminal()
   end
 end
 
-vim.api.nvim_create_user_command('ToggleTerminal', ToggleTerminal, {})
+vim.api.nvim_create_user_command('ToggleTerminal', toggle_terminal, {})
 
 vim.api.nvim_set_keymap('n', '<Char-241>', ':ToggleTerminal<CR>', { noremap = true, silent = true })
 
