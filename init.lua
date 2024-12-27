@@ -1,5 +1,5 @@
 -- ==============================
---     Plugins (via vim-plug)
+--            Plugins
 -- ==============================
 vim.cmd [[
   call plug#begin('~/.vim/plugged')
@@ -28,16 +28,16 @@ vim.cmd [[
 -- ==============================
 vim.g.mapleader = ' '
 
-require('configs.diagnostic')
+require('config.diagnostic')
 
-require('plugins.nvimtree')
-require('plugins.treesitter')
-require('plugins.mason-lsp')
-require('plugins.indent-blankline')
-require('plugins.lualine')
-require('plugins.telescope')
-require('plugins.fugitive')
-require('plugins.vim-visual-multi')
+require('config.plugins.nvimtree')
+require('config.plugins.treesitter')
+require('config.plugins.mason-lsp')
+require('config.plugins.indent-blankline')
+require('config.plugins.lualine')
+require('config.plugins.telescope')
+require('config.plugins.fugitive')
+require('config.plugins.vim-visual-multi')
 
 -- ==============================
 --     Comandos personalizados
@@ -46,7 +46,7 @@ require('commands.pdf-utils')
 require('commands.toggle-terminal')
 
 -- ==============================
---     Configuración general
+--         Configuración
 -- ==============================
 vim.opt.number = true                              -- Mostrar números de línea
 vim.opt.relativenumber = true                      -- Números relativos para moverte rápido
@@ -67,9 +67,6 @@ vim.cmd 'syntax on'                                -- Habilitar resaltado de sin
 vim.cmd 'filetype plugin indent on'                -- Habilitar detección automática de tipo de archivo
 vim.cmd 'autocmd WinEnter * setlocal winfixheight' -- Fijar altura de la ventana actual para evitar redimensionamiento
 
--- ==============================
---     Esquema de colores
--- ==============================
 vim.opt.background = 'dark'                        -- Configurar esquema de colores oscuro
 vim.cmd 'colorscheme vscode'                       -- Definir esquema de colores
 vim.opt.colorcolumn = '120'                        -- Setea una línea vertical en la columna 120
