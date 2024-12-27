@@ -35,6 +35,7 @@ lua require('plugins.mason-lsp')
 lua require('plugins.indent-blankline')
 lua require('plugins.lualine')
 lua require('plugins.telescope')
+lua require('plugins.fugitive')
 lua require('plugins.vim-visual-multi')
 
 
@@ -83,7 +84,4 @@ set colorcolumn=120                              " Setea una línea vertical en 
 
 " Seleccionar todo el texto
 nnoremap <C-a> ggVG
-
-" Ver git diff en ventana
-nnoremap <leader>gd :Gdiffsplit<CR>
 
