@@ -81,9 +81,6 @@ set colorcolumn=120                              " Setea una línea vertical en 
 "     Atajos/Remapeos
 " ==============================
 
-" Abrir consola inferior (Ctrl + ñ)
-nnoremap <Char-241> :ToggleTerminal<CR>
-
 " Mostrar diagnósticos en ventana flotante
 nnoremap <silent> <leader>e :lua vim.diagnostic.open_float()<CR>
 

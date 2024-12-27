@@ -23,3 +23,5 @@ end
 
 vim.api.nvim_create_user_command('ToggleTerminal', ToggleTerminal, {})
 
+vim.api.nvim_set_keymap('n', '<Char-241>', ':ToggleTerminal<CR>', { noremap = true, silent = true })
+
