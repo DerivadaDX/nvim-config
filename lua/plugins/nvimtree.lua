@@ -1,15 +1,12 @@
 require('nvim-tree').setup({
-  renderer = {
-    icons = {
-      show = {
-        file = true,
-        folder = true,
-        folder_arrow = true,
-        git = true,
-      },
-    },
+  view = {
+    width = 35
   },
-  view = { width = 35 },
-  filters = { dotfiles = false },
+  diagnostics = {
+    enable = true,
+    show_on_dirs = true,
+  },
 })
+
+vim.api.nvim_set_keymap('n', '<C-n>', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
 
