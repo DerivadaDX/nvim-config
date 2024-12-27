@@ -87,18 +87,3 @@ nnoremap <C-a> ggVG
 " Ver git diff en ventana
 nnoremap <leader>gd :Gdiffsplit<CR>
 
-" Ver git status en ventana
-nnoremap <leader>gs :Telescope git_status<CR>
-
-" Buscar archivos
-nnoremap <C-t> :Telescope find_files<CR>
-
-" Buscar texto en el proyecto
-nnoremap <C-f> :Telescope live_grep<CR>
-
-" Buscar símbolos en el documento
-nnoremap <leader>ds :Telescope lsp_document_symbols<CR>
-
-" Buscar símbolos en el proyecto
-nnoremap <leader>ws :Telescope lsp_workspace_symbols<CR>
-
