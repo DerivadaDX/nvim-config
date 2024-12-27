@@ -98,12 +98,6 @@ nnoremap <leader>gd :Gdiffsplit<CR>
 " Ver git status en ventana
 nnoremap <leader>gs :Telescope git_status<CR>
 
-" Renombrar símbolo
-nnoremap <leader>rn :Lspsaga rename<CR>
-
-" Acciones de código
-nnoremap <leader>ca :Lspsaga code_action<CR>
-
 " Buscar archivos
 nnoremap <C-t> :Telescope find_files<CR>
 
