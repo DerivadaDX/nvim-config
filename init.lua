@@ -32,7 +32,7 @@ require('config.diagnostic')
 
 require('config.plugins.nvimtree')
 require('config.plugins.treesitter')
-require('config.plugins.mason-lsp')
+require('config.plugins.lspconfig')
 require('config.plugins.indent-blankline')
 require('config.plugins.lualine')
 require('config.plugins.telescope')
