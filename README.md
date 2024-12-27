@@ -53,3 +53,4 @@ nvim/
 
 - `:ToggleTerminal`: Cierra todas las terminales abiertas. Si no hay terminales abiertas, abre una de Git Bash en la
   parte inferior de la ventana.
+
