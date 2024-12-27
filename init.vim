@@ -11,7 +11,6 @@ Plug 'nvim-treesitter/nvim-treesitter'           " Resaltado avanzado
 Plug 'neovim/nvim-lspconfig'                     " Configuración de LSP
 Plug 'williamboman/mason.nvim'                   " Gestión de servidores LSP
 Plug 'williamboman/mason-lspconfig.nvim'         " Integración Mason con LSPConfig
-Plug 'nvimdev/lspsaga.nvim'                      " Interfaz mejorada para LSP
 Plug 'lukas-reineke/indent-blankline.nvim'       " Muestra guías de indentación
 Plug 'nvim-lualine/lualine.nvim'                 " Muestra una barra de estado
 Plug 'nvim-telescope/telescope.nvim'             " Búsqueda avanzada
@@ -95,6 +94,9 @@ nnoremap <C-n> :NvimTreeToggle<CR>
 
 " Ver git diff en ventana
 nnoremap <leader>gd :Gdiffsplit<CR>
+
+" Ver git status en ventana
+nnoremap <leader>gs :Telescope git_status<CR>
 
 " Renombrar símbolo
 nnoremap <leader>rn :Lspsaga rename<CR>

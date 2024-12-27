@@ -7,9 +7,3 @@ require('lspconfig').ts_ls.setup({
   },
 })
 
-require('lspsaga').setup({
-  lightbulb = {
-    enable = false,
-  },
-})
-
