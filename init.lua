@@ -24,12 +24,11 @@ vim.cmd [[
 ]]
 
 -- ==============================
---        Configuraciones
+--        Carga de configs
 -- ==============================
 vim.g.mapleader = ' '
 
 require('config.diagnostic')
-
 require('config.plugins.nvimtree')
 require('config.plugins.treesitter')
 require('config.plugins.lspconfig')
@@ -40,7 +39,7 @@ require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
 
 -- ==============================
---     Comandos personalizados
+--       Carga de commands
 -- ==============================
 require('commands.pdf-utils')
 require('commands.toggle-terminal')
@@ -62,13 +61,12 @@ vim.opt.splitright = true                          -- Abrir divisiones verticale
 vim.opt.splitbelow = true                          -- Abrir divisiones horizontales nuevas abajo
 vim.opt.list = true                                -- Mostrar caracteres no imprimibles
 vim.opt.listchars = { tab = '→ ', trail = '·' }    -- Configurar visualización de tabulaciones y espacios finales
+vim.opt.background = 'dark'                        -- Configurar esquema de colores oscuro
+vim.opt.colorcolumn = '120'                        -- Setea una línea vertical en la columna 120
 
 vim.cmd 'syntax on'                                -- Habilitar resaltado de sintaxis
 vim.cmd 'filetype plugin indent on'                -- Habilitar detección automática de tipo de archivo
 vim.cmd 'autocmd WinEnter * setlocal winfixheight' -- Fijar altura de la ventana actual para evitar redimensionamiento
-
-vim.opt.background = 'dark'                        -- Configurar esquema de colores oscuro
 vim.cmd 'colorscheme vscode'                       -- Definir esquema de colores
-vim.opt.colorcolumn = '120'                        -- Setea una línea vertical en la columna 120
 vim.cmd 'highlight ColorColumn guibg=#404040'      -- Resaltar la columna de los 120 caracteres
 
