@@ -86,6 +86,9 @@ set colorcolumn=120                              " Setea una línea vertical en 
 " Abrir consola inferior (Ctrl + ñ)
 nnoremap <Char-241> :ToggleTerminal<CR>
 
+" Mostrar diagnósticos en ventana flotante
+nnoremap <silent> <leader>e :lua vim.diagnostic.open_float()<CR>
+
 " Seleccionar todo el texto
 nnoremap <C-a> ggVG
 
@@ -109,3 +112,4 @@ nnoremap <leader>ds :Telescope lsp_document_symbols<CR>
 
 " Buscar símbolos en el proyecto
 nnoremap <leader>ws :Telescope lsp_workspace_symbols<CR>
+
