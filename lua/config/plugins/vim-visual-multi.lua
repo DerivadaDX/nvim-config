@@ -1,5 +1,5 @@
 vim.g.VM_maps = {
   ['Find Under'] = '<C-d>',
-  ['Find Subword Under'] = '<C-u>',
+  ['Find Subword Under'] = '<C-d>',
 }
 
