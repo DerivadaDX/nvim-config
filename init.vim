@@ -81,9 +81,6 @@ set colorcolumn=120                              " Setea una línea vertical en 
 "     Atajos/Remapeos
 " ==============================
 
-" Mostrar diagnósticos en ventana flotante
-nnoremap <silent> <leader>e :lua vim.diagnostic.open_float()<CR>
-
 " Seleccionar todo el texto
 nnoremap <C-a> ggVG
 
