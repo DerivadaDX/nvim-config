@@ -23,21 +23,19 @@ call plug#end()
 
 
 " ==============================
-"    Configuraciones por Lua
+"        Configuraciones
 " ==============================
 let mapleader = ' '
 
-" Vim
-lua require('config.diagnostic')
+lua require('configs.diagnostic')
 
-" Plugins
-lua require('config.nvimtree')
-lua require('config.treesitter')
-lua require('config.mason-lsp')
-lua require('config.indent-blankline')
-lua require('config.lualine')
-lua require('config.telescope')
-lua require('config.vim-visual-multi')
+lua require('plugins.nvimtree')
+lua require('plugins.treesitter')
+lua require('plugins.mason-lsp')
+lua require('plugins.indent-blankline')
+lua require('plugins.lualine')
+lua require('plugins.telescope')
+lua require('plugins.vim-visual-multi')
 
 
 " ==============================
