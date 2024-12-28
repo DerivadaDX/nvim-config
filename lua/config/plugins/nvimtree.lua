@@ -9,4 +9,5 @@ require('nvim-tree').setup({
 })
 
 vim.api.nvim_set_keymap('n', '<C-n>', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>cd', require('nvim-tree.api').tree.change_root_to_node, { noremap = true, silent = true })
 
