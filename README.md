@@ -38,7 +38,7 @@ nvim/
 - **Lualine**: Barra de estado personalizable. Archivo de configuración `lualine.lua`.
 - **LSP Config**: Gestor de servidores LSP para instalación y gestión sencilla. Archivo de configuración `lspconfig.lua`.
 - **Nvim-Tree**: Explorador de archivos. Archivo de configuración `nvimtree.lua`.
-- **Telescope**: Herramienta de búsqueda potente con soporte para búsquedas fuzzy. Archivo de configuración `telescope.lua`.
+- **Telescope**: Herramienta de búsqueda potente. Archivo de configuración `telescope.lua`.
 - **Treesitter**: Resaltado avanzado basado en árboles sintácticos. Archivo de configuración `treesitter.lua`.
 - **Vim-Visual-Multi**: Edición simultánea en múltiples posiciones. Archivo de configuración `vim-visual-multi.lua`.
 
