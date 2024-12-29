@@ -64,7 +64,6 @@ vim.opt.colorcolumn = '120'                        -- Setea una línea vertical 
 
 vim.cmd 'syntax on'                                -- Habilitar resaltado de sintaxis
 vim.cmd 'filetype plugin indent on'                -- Habilitar detección automática de tipo de archivo
-vim.cmd 'autocmd WinEnter * setlocal winfixheight' -- Fijar altura de la ventana actual para evitar redimensionamiento
 vim.cmd 'colorscheme vscode'                       -- Definir esquema de colores
 vim.cmd 'highlight ColorColumn guibg=#404040'      -- Resaltar la columna de los 120 caracteres
 
