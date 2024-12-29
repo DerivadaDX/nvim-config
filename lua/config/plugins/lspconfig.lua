@@ -35,4 +35,6 @@ lspconfig.ts_ls.setup({
 })
 
 vim.api.nvim_set_keymap('n', '<leader>rn', ':lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>ca', ':lua vim.lsp.buf.code_action()<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>kd', ':lua vim.lsp.buf.format({ async = true })<CR>', { noremap = true, silent = true })
 
