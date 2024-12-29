@@ -15,6 +15,8 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
   - `config/`: Incluye configuraciones generales y ajustes para plugins.
     - `config/plugins/`: Subdirectorio dedicado a los plugins. Cada archivo contiene configuración para un plugin
       específico y sus atajos de teclado.
+    - `diagnostic.lua`: Configuración de diagnósticos.
+    - `tabs-and-indentations.lua`: Configuración de tabulaciones y sangrías.
 
 ```plaintext
 nvim/

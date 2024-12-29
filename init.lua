@@ -29,6 +29,7 @@ vim.cmd [[
 vim.g.mapleader = ' '
 
 require('config.diagnostic')
+require('config.tabs-and-indentation')
 require('config.plugins.nvimtree')
 require('config.plugins.treesitter')
 require('config.plugins.lspconfig')
@@ -51,9 +52,6 @@ vim.opt.number = true                              -- Mostrar números de línea
 vim.opt.relativenumber = true                      -- Números relativos para moverte rápido
 vim.opt.encoding = 'utf-8'                         -- Habilitar UTF-8 para codificación de texto
 vim.opt.fileencoding = 'utf-8'                     -- Codificación de archivos en UTF-8
-vim.opt.tabstop = 4                                -- Ancho de tabulador en espacios
-vim.opt.shiftwidth = 4                             -- Ancho de sangría automática en espacios
-vim.opt.expandtab = true                           -- Convertir tabs en espacios al insertar
 vim.opt.cursorline = true                          -- Resaltar la línea actual del cursor
 vim.opt.clipboard = 'unnamedplus'                  -- Usar el portapapeles del sistema operativo
 vim.opt.termguicolors = true                       -- Habilitar soporte para colores verdaderos
