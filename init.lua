@@ -38,6 +38,7 @@ require('config.plugins.lualine')
 require('config.plugins.telescope')
 require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
+require('config.plugins.diagnostics-loclist')
 
 -- ==============================
 --       Carga de commands
