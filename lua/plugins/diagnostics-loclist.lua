@@ -75,11 +75,6 @@ function M.setup(opts)
     desc = "Toggle diagnostic location list"
   })
 
-  vim.api.nvim_set_keymap('n', '<leader>q', ':ToggleLoclist<CR>', {
-    noremap = true,
-    silent = true
-  })
-
   local timer
   vim.api.nvim_create_autocmd({ 'TextChanged', 'TextChangedI' }, {
     group = vim.api.nvim_create_augroup('LocationListUpdate', { clear = true }),
