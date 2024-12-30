@@ -34,7 +34,17 @@ lspconfig.ts_ls.setup({
   },
 })
 
+local function format_and_insert_final_newline()
+  vim.lsp.buf.format({ async = false })
+
+  local last_line = vim.fn.getline('$')
+  if last_line ~= '' then
+    vim.api.nvim_buf_set_lines(0, -1, -1, false, { '' })
+  end
+end
+
 vim.api.nvim_set_keymap('n', '<leader>rn', ':lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<leader>ca', ':lua vim.lsp.buf.code_action()<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>kd', ':lua vim.lsp.buf.format({ async = true })<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap(
+  'n', '<leader>kd', '', { noremap = true, silent = true, callback = format_and_insert_final_newline })
 
