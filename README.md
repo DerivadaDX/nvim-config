@@ -52,6 +52,7 @@ nvim/
 
 - **Diagnostics Loclist**: Muestra los diagnósticos en la lista de localizaciones.
   Archivo de configuración `diagnostics-loclist.lua`.
+- **Toggle Terminal**: Abre y cierra una terminal configurable. Archivo de configuración `toggle-terminal.lua`.
 
 ## Commands
 
@@ -59,9 +60,4 @@ nvim/
 
 - `:CompilarPdf`: Compila a PDF el documento LaTeX actual.
 - `:VerPdf`: Abre el PDF del documento actual en una ventana de Brave en incógnito.
-
-### Toggle Terminal
-
-- `:ToggleTerminal`: Cierra todas las terminales abiertas. Si no hay terminales abiertas, abre una de Git Bash en la
-  parte inferior de la ventana.
 

@@ -39,12 +39,12 @@ require('config.plugins.telescope')
 require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
 require('config.plugins.diagnostics-loclist')
+require('config.plugins.toggle-terminal')
 
 -- ==============================
 --       Carga de commands
 -- ==============================
 require('commands.pdf-utils')
-require('commands.toggle-terminal')
 
 -- ==============================
 --         Configuración
