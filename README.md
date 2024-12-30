@@ -17,6 +17,7 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
       específico y sus atajos de teclado.
     - `diagnostic.lua`: Configuración de diagnósticos.
     - `tabs-and-indentations.lua`: Configuración de tabulaciones y sangrías.
+  - `plugins/`: Contiene plugins creados por mí.
 
 ```plaintext
 nvim/
@@ -29,8 +30,11 @@ nvim/
     │   ├── una-cosa-de-nvim.lua
     │   ├── otra-cosa-de-nvim.lua
     │   ├── plugins/
-    │       ├── un-plugin.lua
-    │       ├── otro-plugin.lua
+    │       ├── de-un-plugin.lua
+    │       ├── de-otro-plugin.lua
+    ├── plugins/
+    │   ├── un-plugin.lua
+    │   ├── otro-plugin.lua
 ```
 
 ## Plugins
@@ -43,6 +47,11 @@ nvim/
 - **Telescope**: Herramienta de búsqueda potente. Archivo de configuración `telescope.lua`.
 - **Treesitter**: Resaltado avanzado basado en árboles sintácticos. Archivo de configuración `treesitter.lua`.
 - **Vim-Visual-Multi**: Edición simultánea en múltiples posiciones. Archivo de configuración `vim-visual-multi.lua`.
+
+### Plugins míos
+
+- **Diagnostics Loclist**: Muestra los diagnósticos en la lista de localizaciones.
+  Archivo de configuración `diagnostics-loclist.lua`.
 
 ## Commands
 
