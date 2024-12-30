@@ -1,6 +1,7 @@
 require('nvim-treesitter.configs').setup({
   ensure_installed = {
     'javascript',
+    'lua',
     'markdown',
     'markdown_inline',
     'r'
