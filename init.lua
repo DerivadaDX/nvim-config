@@ -49,22 +49,22 @@ require('commands.pdf-utils')
 -- ==============================
 --         Configuración
 -- ==============================
-vim.opt.number = true                              -- Mostrar números de línea
-vim.opt.relativenumber = true                      -- Números relativos para moverte rápido
-vim.opt.encoding = 'utf-8'                         -- Habilitar UTF-8 para codificación de texto
-vim.opt.fileencoding = 'utf-8'                     -- Codificación de archivos en UTF-8
-vim.opt.cursorline = true                          -- Resaltar la línea actual del cursor
-vim.opt.clipboard = 'unnamedplus'                  -- Usar el portapapeles del sistema operativo
-vim.opt.termguicolors = true                       -- Habilitar soporte para colores verdaderos
-vim.opt.splitright = true                          -- Abrir divisiones verticales nuevas a la derecha
-vim.opt.splitbelow = true                          -- Abrir divisiones horizontales nuevas abajo
-vim.opt.list = true                                -- Mostrar caracteres no imprimibles
-vim.opt.listchars = { tab = '→ ', trail = '·' }    -- Configurar visualización de tabulaciones y espacios finales
-vim.opt.background = 'dark'                        -- Configurar esquema de colores oscuro
-vim.opt.colorcolumn = '120'                        -- Setea una línea vertical en la columna 120
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.encoding = 'utf-8'
+vim.opt.fileencoding = 'utf-8'
+vim.opt.cursorline = true
+vim.opt.clipboard = 'unnamedplus'
+vim.opt.termguicolors = true
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.list = true
+vim.opt.listchars = { tab = '→ ', trail = '·' }
+vim.opt.background = 'dark'
+vim.opt.colorcolumn = '120'
 
-vim.cmd 'syntax on'                                -- Habilitar resaltado de sintaxis
-vim.cmd 'filetype plugin indent on'                -- Habilitar detección automática de tipo de archivo
-vim.cmd 'colorscheme vscode'                       -- Definir esquema de colores
-vim.cmd 'highlight ColorColumn guibg=#404040'      -- Resaltar la columna de los 120 caracteres
+vim.cmd 'syntax on'
+vim.cmd 'filetype plugin indent on'
+vim.cmd 'colorscheme vscode'
+vim.cmd 'highlight ColorColumn guibg=#404040'
 

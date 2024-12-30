@@ -15,7 +15,7 @@ local function compilar_pdf_de_archivo_actual()
   local fullpath = vim.fn.expand('%')
   local cmd = string.format(
     'latexmk -pdf -interaction=nonstopmode -outdir=%s %s',
-     vim.fn.shellescape(output_directory),
+    vim.fn.shellescape(output_directory),
     vim.fn.shellescape(fullpath)
   )
   vim.fn.execute('!' .. cmd)
