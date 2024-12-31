@@ -15,8 +15,8 @@ local config = {
       max = vim.diagnostic.severity.ERROR,
     },
   },
-  max_height = 10,
   update_delay = 750,
+  max_diagnostics_lines = 10,
 }
 
 local function get_filetpye(win_id)
@@ -83,7 +83,7 @@ local function update_loclist()
     vim.fn.setloclist(0, loclist_items, 'r')
 
     if loclist_win_id and vim.api.nvim_win_is_valid(loclist_win_id) then
-      local height = math.min(items + HEADER_SIZE, config.max_height)
+      local height = math.min(items + HEADER_SIZE, config.max_diagnostics_lines)
       vim.api.nvim_win_set_height(loclist_win_id, height)
     end
 
