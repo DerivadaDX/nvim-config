@@ -13,14 +13,17 @@ local config = {
   }
 }
 
+local function get_filetpye(win_id)
+  local filetype = vim.fn.getwinvar(win_id, '&filetype')
+  return filetype
+end
+
 local function is_loclist_visible()
-  return vim.tbl_contains(
-    vim.tbl_map(
-      function(win) return vim.fn.getwinvar(win, '&filetype') end,
-      vim.api.nvim_list_wins()
-    ),
-    'qf'
-  )
+  local win_ids = vim.api.nvim_list_wins()
+  local win_filetypes = vim.tbl_map(get_filetpye, win_ids)
+  local loclist_filetype = 'qf'
+  local is_visible = vim.tbl_contains(win_filetypes, loclist_filetype)
+  return is_visible
 end
 
 local function update_loclist()
