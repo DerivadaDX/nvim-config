@@ -1,12 +1,11 @@
 local M = {}
 local LOCLIST_FILETYPE = 'qf'
-local REQUIRED_IGNORED_FILETYPES = { LOCLIST_FILETYPE }
 
 local user_wants_visible = false
 
 local config = {
   update_delay = 750,
-  ignored_filetypes = {},
+  allowed_filetypes = {},
   diagnostic_opts = {
     open = false,
     severity = {
@@ -28,12 +27,10 @@ local function is_loclist_visible()
   return is_visible
 end
 
-local function should_ignore_buffer(buffer)
+local function should_process_buffer(buffer)
   local buffer_filetype = vim.bo[buffer].filetype
-  local is_required_ignored_filetype = vim.tbl_contains(REQUIRED_IGNORED_FILETYPES, buffer_filetype)
-  local is_config_ignored_filetype = vim.tbl_contains(config.ignored_filetypes, buffer_filetype)
-  local should_ignore = is_required_ignored_filetype or is_config_ignored_filetype
-  return should_ignore
+  local is_allowed_filetype = vim.tbl_contains(config.allowed_filetypes, buffer_filetype)
+  return is_allowed_filetype
 end
 
 local function update_loclist()
@@ -41,8 +38,8 @@ local function update_loclist()
     local current_window = vim.api.nvim_get_current_win()
 
     local current_buffer = vim.api.nvim_get_current_buf()
-    local should_ignore = should_ignore_buffer(current_buffer)
-    if should_ignore then
+    local should_process = should_process_buffer(current_buffer)
+    if not should_process then
       return
     end
 
