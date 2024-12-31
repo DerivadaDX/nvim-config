@@ -1,18 +1,22 @@
 local M = {}
+
+local HEADER_SIZE = 1
 local LOCLIST_FILETYPE = 'qf'
 
+local loclist_win_id = nil
 local user_wants_visible = false
 
 local config = {
-  update_delay = 750,
   allowed_filetypes = {},
   diagnostic_opts = {
     open = false,
     severity = {
       min = vim.diagnostic.severity.HINT,
-      max = vim.diagnostic.severity.ERROR
-    }
-  }
+      max = vim.diagnostic.severity.ERROR,
+    },
+  },
+  max_height = 10,
+  update_delay = 750,
 }
 
 local function get_filetpye(win_id)
@@ -52,7 +56,9 @@ local function update_loclist()
 
     local items = vim.fn.getloclist(0, { size = true }).size
     if items == 0 and was_visible then
+      loclist_win_id = nil
       vim.cmd.lclose()
+
       vim.notify(
         '[diagnostics-loclist]: Window closed. It will automatically appear when diagnostics are available.',
         vim.log.levels.INFO)
@@ -61,6 +67,24 @@ local function update_loclist()
 
     if user_wants_visible and not was_visible then
       vim.cmd.lwindow()
+    end
+
+    if not loclist_win_id or not vim.api.nvim_win_is_valid(loclist_win_id) then
+      for _, win_id in ipairs(vim.api.nvim_list_wins()) do
+        if vim.fn.getwinvar(win_id, '&filetype') == LOCLIST_FILETYPE then
+          loclist_win_id = win_id
+          break
+        end
+      end
+    end
+
+    local loclist_items = vim.fn.getloclist(0)
+    table.insert(loclist_items, 1, { text = 'Total Diagnostics: ' .. items, type = 'Header' })
+    vim.fn.setloclist(0, loclist_items, 'r')
+
+    if loclist_win_id and vim.api.nvim_win_is_valid(loclist_win_id) then
+      local height = math.min(items + HEADER_SIZE, config.max_height)
+      vim.api.nvim_win_set_height(loclist_win_id, height)
     end
 
     if vim.api.nvim_win_is_valid(current_window) then
@@ -76,7 +100,7 @@ local function toggle_loclist()
   user_wants_visible = not was_visible
 
   if user_wants_visible then
-    local items = vim.fn.getloclist(0, { size = true }).size
+    local items = vim.fn.getloclist(0, { size = true }).size - HEADER_SIZE
     if items == 0 then
       vim.notify(
         '[diagnostics-loclist]: The window will automatically appear when diagnostics are available.',
