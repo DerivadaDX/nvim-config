@@ -19,6 +19,7 @@ vim.cmd [[
   Plug 'tpope/vim-fugitive'
   Plug 'matze/vim-move'
   Plug 'mg979/vim-visual-multi'
+  Plug 'DerivadaDX/diagnostics-loclist-plus.nvim'
 
   call plug#end()
 ]]
@@ -38,7 +39,7 @@ require('config.plugins.lualine')
 require('config.plugins.telescope')
 require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
-require('config.plugins.diagnostics-loclist')
+require('config.plugins.diagnostics-loclist-plus')
 require('config.plugins.toggle-terminal')
 
 -- ==============================

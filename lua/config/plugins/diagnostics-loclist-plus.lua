@@ -1,4 +1,4 @@
-require('plugins.diagnostics-loclist').setup({
+require('diagnostics-loclist-plus').setup({
   allowed_filetypes = { 'javascript', 'lua' },
 })
 
