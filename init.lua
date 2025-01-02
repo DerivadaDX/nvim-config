@@ -42,6 +42,7 @@ require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
 require('config.plugins.diagnostics-loclist-plus')
 require('config.plugins.toggle-terminal')
+require('config.plugins.refactoring')
 
 -- ==============================
 --       Carga de commands
