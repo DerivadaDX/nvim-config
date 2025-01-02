@@ -105,7 +105,7 @@ function M.setup(opts)
     config = vim.tbl_deep_extend('force', config, opts)
   end
 
-  vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { buffer = state.bufnr, desc = 'Exit terminal mode' })
+  vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { buffer = state.bufnr, desc = 'Exit terminal mode' })
 
   vim.api.nvim_create_user_command('ToggleTerminal', toggle, {})
 end
