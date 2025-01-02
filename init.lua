@@ -20,6 +20,7 @@ vim.cmd [[
   Plug 'matze/vim-move'
   Plug 'mg979/vim-visual-multi'
   Plug 'DerivadaDX/diagnostics-loclist-plus.nvim'
+  Plug 'ThePrimeagen/refactoring.nvim'
 
   call plug#end()
 ]]
