@@ -43,8 +43,7 @@ local function format_and_insert_final_newline()
   end
 end
 
-vim.api.nvim_set_keymap('n', '<leader>rn', ':lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>ca', ':lua vim.lsp.buf.code_action()<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap(
-  'n', '<leader>kd', '', { noremap = true, silent = true, callback = format_and_insert_final_newline })
+vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>kd', format_and_insert_final_newline, { noremap = true, silent = true })
 

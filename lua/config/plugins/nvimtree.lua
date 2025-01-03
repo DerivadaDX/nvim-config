@@ -15,6 +15,6 @@ require('nvim-tree').setup({
 })
 
 local opts = { noremap = true, silent = true }
-vim.api.nvim_set_keymap('n', '<C-n>', ':NvimTreeToggle<CR>', opts)
-vim.api.nvim_set_keymap('n', '<leader>cd', ':lua require("nvim-tree.api").tree.change_root_to_node()<CR>', opts)
+vim.keymap.set('n', '<C-n>', ':NvimTreeToggle<CR>', opts)
+vim.keymap.set('n', '<leader>cd', require('nvim-tree.api').tree.change_root_to_node, opts)
 

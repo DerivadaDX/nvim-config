@@ -13,5 +13,5 @@ vim.diagnostic.config({
   update_in_insert = false,
 })
 
-vim.api.nvim_set_keymap('n', '<leader>e', ':lua vim.diagnostic.open_float()<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { noremap = true, silent = true })
 
