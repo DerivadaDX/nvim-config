@@ -21,6 +21,8 @@ vim.cmd [[
   Plug 'mg979/vim-visual-multi'
   Plug 'DerivadaDX/diagnostics-loclist-plus.nvim'
   Plug 'ThePrimeagen/refactoring.nvim'
+  Plug 'kevinhwang91/nvim-ufo', {'do': 'make'}
+  Plug 'kevinhwang91/promise-async'
 
   call plug#end()
 ]]
@@ -43,6 +45,7 @@ require('config.plugins.vim-visual-multi')
 require('config.plugins.diagnostics-loclist-plus')
 require('config.plugins.toggle-terminal')
 require('config.plugins.refactoring')
+require('config.plugins.nvim-ufo')
 
 -- ==============================
 --       Carga de commands
