@@ -23,6 +23,7 @@ vim.cmd [[
   Plug 'ThePrimeagen/refactoring.nvim'
   Plug 'kevinhwang91/nvim-ufo', {'do': 'make'}
   Plug 'kevinhwang91/promise-async'
+  Plug 'luukvbaal/statuscol.nvim'
 
   call plug#end()
 ]]
@@ -46,6 +47,7 @@ require('config.plugins.diagnostics-loclist-plus')
 require('config.plugins.toggle-terminal')
 require('config.plugins.refactoring')
 require('config.plugins.nvim-ufo')
+require('config.plugins.statuscol')
 
 -- ==============================
 --       Carga de commands
