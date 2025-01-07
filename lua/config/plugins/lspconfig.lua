@@ -40,6 +40,16 @@ lspconfig.ts_ls.setup({
   flags = {
     debounce_text_changes = 150,
   },
+  handlers = {
+    ['textDocument/publishDiagnostics'] = function(_, result, ctx)
+      if result and result.diagnostics then
+        result.diagnostics = vim.tbl_filter(function(diagnostic)
+          return diagnostic.code ~= 80001
+        end, result.diagnostics)
+      end
+      return vim.lsp.diagnostic.on_publish_diagnostics(_, result, ctx)
+    end,
+  },
 })
 
 local function format_and_insert_final_newline()
