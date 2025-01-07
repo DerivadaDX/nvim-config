@@ -5,6 +5,7 @@ local tab_sizes = {
   html = 2,
   javascript = 2,
   json = 2,
+  jsonc = 2,
   lua = 2,
   markdown = 4,
   typescript = 2,
