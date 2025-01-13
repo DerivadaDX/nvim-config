@@ -4,6 +4,9 @@
 vim.cmd [[
   call plug#begin('~/.vim/plugged')
 
+  Plug 'nvim-neo-tree/neo-tree.nvim'
+  Plug 'MunifTanjim/nui.nvim'
+
   Plug 'nvim-tree/nvim-tree.lua'
   Plug 'nvim-tree/nvim-web-devicons'
   Plug 'Mofiqul/vscode.nvim'
@@ -41,7 +44,7 @@ vim.g.mapleader = ' '
 
 require('config.diagnostic')
 require('config.tabs-and-indentation')
-require('config.plugins.nvimtree')
+-- require('config.plugins.nvimtree')
 require('config.plugins.treesitter')
 require('config.plugins.lspconfig')
 require('config.plugins.indent-blankline')
@@ -55,6 +58,7 @@ require('config.plugins.refactoring')
 require('config.plugins.nvim-ufo')
 require('config.plugins.statuscol')
 require('config.plugins.nvim-cmp')
+require('config.plugins.neo-tree')
 
 -- ==============================
 --       Carga de commands
