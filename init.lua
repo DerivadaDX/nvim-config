@@ -24,6 +24,12 @@ vim.cmd [[
   Plug 'kevinhwang91/nvim-ufo', {'do': 'make'}
   Plug 'kevinhwang91/promise-async'
   Plug 'luukvbaal/statuscol.nvim'
+  Plug 'hrsh7th/nvim-cmp'
+  Plug 'hrsh7th/cmp-nvim-lsp'
+  Plug 'hrsh7th/cmp-buffer'
+  Plug 'hrsh7th/cmp-path'
+  Plug 'L3MON4D3/LuaSnip'
+  Plug 'saadparwaiz1/cmp_luasnip'
 
   call plug#end()
 ]]
@@ -48,6 +54,7 @@ require('config.plugins.toggle-terminal')
 require('config.plugins.refactoring')
 require('config.plugins.nvim-ufo')
 require('config.plugins.statuscol')
+require('config.plugins.nvim-cmp')
 
 -- ==============================
 --       Carga de commands

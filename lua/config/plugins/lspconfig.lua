@@ -4,10 +4,12 @@ require('mason-lspconfig').setup({
   ensure_installed = { 'lua_ls', 'ts_ls' },
 })
 
-local capabilities = vim.lsp.protocol.make_client_capabilities()
+local basic_capabilities = vim.lsp.protocol.make_client_capabilities()
+local cmp_capabilities = require('cmp_nvim_lsp').default_capabilities()
+local capabilities = vim.tbl_deep_extend('force', basic_capabilities, cmp_capabilities)
 capabilities.textDocument.foldingRange = {
   dynamicRegistration = false,
-  lineFoldingOnly = true
+  lineFoldingOnly = true,
 }
 
 local lspconfig = require('lspconfig')
