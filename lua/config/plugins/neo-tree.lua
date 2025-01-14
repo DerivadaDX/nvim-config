@@ -17,15 +17,8 @@ require('neo-tree').setup({
       symbols = {
         added = '+',
         deleted = '󰍴',
-        modified = 'M',
         renamed = 'R',
-        untracked = 'U',
-        ignored = '',
-        unstaged = '󰄱',
-        staged = '',
-        conflict = '',
       },
-      align = 'right',
     },
   },
 
