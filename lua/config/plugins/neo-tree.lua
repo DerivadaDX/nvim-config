@@ -1,67 +1,22 @@
 require('neo-tree').setup({
-  close_if_last_window = false,
-  enable_git_status = true,
-  hide_root_node = false,
-  open_files_in_last_window = true,
   source_selector = {
+    winbar = true,
     sources = {
       { source = 'filesystem' },
       { source = 'buffers' },
       { source = 'git_status' },
-      { source = 'dotnet_solution' }
     },
   },
+
   default_component_configs = {
-    container = {
-      enable_character_fade = true,
-      width = '100%',
-      right_padding = 0,
-    },
-    indent = {
-      indent_size = 2,
-      padding = 1,
-      with_markers = true,
-      indent_marker = '│',
-      last_indent_marker = '└',
-      highlight = 'NeoTreeIndentMarker',
-      with_expanders = nil,
-      expander_collapsed = '',
-      expander_expanded = '',
-      expander_highlight = 'NeoTreeExpander',
-    },
-    icon = {
-      folder_closed = '',
-      folder_open = '',
-      folder_empty = '󰉖',
-      folder_empty_open = '󰷏',
-      default = '*',
-      highlight = 'NeoTreeFileIcon',
-      provider = function(icon, node)
-        if node.type == 'file' or node.type == 'terminal' then
-          local success, web_devicons = pcall(require, 'nvim-web-devicons')
-          local name = node.type == 'terminal' and 'terminal' or node.name
-          if success then
-            local devicon, hl = web_devicons.get_icon(name)
-            icon.text = devicon or icon.text
-            icon.highlight = hl or icon.highlight
-          end
-        end
-      end
-    },
     modified = {
       symbol = '',
       highlight = 'NeoTreeModified',
     },
-    name = {
-      trailing_slash = false,
-      highlight_opened_files = false,
-      use_git_status_colors = true,
-      highlight = 'NeoTreeFileName',
-    },
     git_status = {
       symbols = {
-        added = '✚',
-        deleted = '✖',
+        added = '+',
+        deleted = '󰍴',
         modified = 'M',
         renamed = 'R',
         untracked = 'U',
@@ -72,109 +27,18 @@ require('neo-tree').setup({
       },
       align = 'right',
     },
-    file_size = {
-      enabled = true,
-      width = 12,
-      required_width = 64,
-    },
-    type = {
-      enabled = true,
-      width = 10,
-      required_width = 110,
-    },
-    last_modified = {
-      enabled = true,
-      width = 20,
-      required_width = 88,
-    },
-    created = {
-      enabled = false,
-      width = 20,
-      required_width = 120,
-    },
-    symlink_target = {
-      enabled = false,
-      text_format = ' ➛ %s',
-    },
   },
-  renderers = {
-    directory = {
-      { 'indent' },
-      { 'icon' },
-      { 'current_filter' },
-      {
-        'container',
-        content = {
-          { 'name',           zindex = 10 },
-          { 'symlink_target', zindex = 10,        highlight = 'NeoTreeSymbolicLinkTarget' },
-          { 'clipboard',      zindex = 10 },
-          { 'diagnostics',    errors_only = true, zindex = 20,                            align = 'right',          hide_when_expanded = true },
-          { 'git_status',     zindex = 10,        align = 'right',                        hide_when_expanded = true },
-          { 'file_size',      zindex = 10,        align = 'right' },
-          { 'type',           zindex = 10,        align = 'right' },
-          { 'last_modified',  zindex = 10,        align = 'right' },
-          { 'created',        zindex = 10,        align = 'right' },
-        },
-      },
-    },
-    file = {
-      { 'indent' },
-      { 'icon' },
-      {
-        'container',
-        content = {
-          { 'name',           zindex = 10 },
-          { 'symlink_target', zindex = 10, highlight = 'NeoTreeSymbolicLinkTarget' },
-          { 'clipboard',      zindex = 10 },
-          { 'bufnr',          zindex = 10 },
-          { 'modified',       zindex = 20, align = 'right' },
-          { 'diagnostics',    zindex = 20, align = 'right' },
-          { 'git_status',     zindex = 10, align = 'right' },
-          { 'file_size',      zindex = 10, align = 'right' },
-          { 'type',           zindex = 10, align = 'right' },
-          { 'last_modified',  zindex = 10, align = 'right' },
-          { 'created',        zindex = 10, align = 'right' },
-        },
-      },
-    },
-    message = {
-      { 'indent', with_markers = false },
-      { 'name',   highlight = 'NeoTreeMessage' },
-    },
-    terminal = {
-      { 'indent' },
-      { 'icon' },
-      { 'name' },
-      { 'bufnr' }
-    }
-  },
-  nesting_rules = {},
+
   window = {
-    position = 'left',
-    width = 40,
-    height = 15,
-    auto_expand_width = false,
-    popup = {
-      size = {
-        height = '80%',
-        width = '50%',
-      },
-      position = '50%',
-      title = function(state)
-        return 'Neo-tree ' .. state.name:gsub('^%l', string.upper)
-      end,
-    },
-    same_level = false,
-    insert_as = 'child',
     mapping_options = {
       noremap = true,
       nowait = true,
     },
     mappings = {
-      ['<space>'] = { 'toggle_node', nowait = false },
+      ['<Space>'] = { 'toggle_node', nowait = false },
       ['<2-LeftMouse>'] = 'open',
-      ['<cr>'] = 'open',
-      ['<esc>'] = 'cancel',
+      ['<CR>'] = 'open',
+      ['<Esc>'] = 'cancel',
       ['P'] = { 'toggle_preview', config = { use_float = true, use_image_nvim = false } },
       ['<C-f>'] = { 'scroll_preview', config = { direction = -10 } },
       ['<C-b>'] = { 'scroll_preview', config = { direction = 10 } },
@@ -204,7 +68,14 @@ require('neo-tree').setup({
       ['>'] = 'next_source',
     },
   },
+
   filesystem = {
+    filtered_items = {
+      visible = true,
+    },
+    follow_current_file = {
+      enabled = true,
+    },
     window = {
       mappings = {
         ['H'] = 'toggle_hidden',
@@ -227,50 +98,13 @@ require('neo-tree').setup({
         ['os'] = { 'order_by_size', nowait = false },
         ['ot'] = { 'order_by_type', nowait = false },
       },
-      fuzzy_finder_mappings = {
-        ['<down>'] = 'move_cursor_down',
-        ['<C-n>'] = 'move_cursor_down',
-        ['<up>'] = 'move_cursor_up',
-        ['<C-p>'] = 'move_cursor_up',
-      },
     },
-    async_directory_scan = 'auto',
-    scan_mode = 'shallow',
-    bind_to_cwd = true,
-    cwd_target = { sidebar = 'tab', current = 'window' },
-    check_gitignore_in_search = true,
-    filtered_items = {
-      visible = true,
-      force_visible_in_empty_folder = false,
-      show_hidden_count = true,
-      hide_gitignored = true,
-      hide_hidden = true,
-      hide_by_name = { '.DS_Store', 'thumbs.db' },
-      hide_by_pattern = {},
-      always_show = {},
-      always_show_by_pattern = {},
-      never_show = {},
-      never_show_by_pattern = {},
-    },
-    find_by_full_path_words = false,
-    group_empty_dirs = false,
-    search_limit = 50,
-    follow_current_file = {
-      enabled = true,
-      leave_dirs_open = false,
-    },
-    hijack_netrw_behavior = 'open_default',
-    use_libuv_file_watcher = true,
   },
+
   buffers = {
-    bind_to_cwd = true,
     follow_current_file = {
       enabled = true,
-      leave_dirs_open = true,
     },
-    group_empty_dirs = true,
-    show_unloaded = false,
-    terminals_first = false,
     window = {
       mappings = {
         ['<bs>'] = 'navigate_up',
@@ -287,6 +121,7 @@ require('neo-tree').setup({
       },
     },
   },
+
   git_status = {
     window = {
       mappings = {
@@ -306,74 +141,6 @@ require('neo-tree').setup({
         ['os'] = { 'order_by_size', nowait = false },
         ['ot'] = { 'order_by_type', nowait = false },
       },
-    },
-  },
-  document_symbols = {
-    follow_cursor = false,
-    client_filters = 'first',
-    renderers = {
-      root = {
-        { 'indent' },
-        { 'icon',  default = 'C' },
-        { 'name',  zindex = 10 },
-      },
-      symbol = {
-        { 'indent',    with_expanders = true },
-        { 'kind_icon', default = '?' },
-        {
-          'container',
-          content = {
-            { 'name',      zindex = 10 },
-            { 'kind_name', zindex = 20, align = 'right' },
-          }
-        }
-      },
-    },
-    window = {
-      mappings = {
-        ['<cr>'] = 'jump_to_symbol',
-        ['o'] = 'jump_to_symbol',
-        ['A'] = 'noop',
-        ['d'] = 'noop',
-        ['y'] = 'noop',
-        ['x'] = 'noop',
-        ['p'] = 'noop',
-        ['c'] = 'noop',
-        ['m'] = 'noop',
-        ['a'] = 'noop',
-        ['/'] = 'filter',
-        ['f'] = 'filter_on_submit',
-      },
-    },
-    kinds = {
-      Unknown = { icon = '?', hl = '' },
-      Root = { icon = '', hl = 'NeoTreeRootName' },
-      File = { icon = '󰈙', hl = 'Tag' },
-      Module = { icon = '', hl = 'Exception' },
-      Namespace = { icon = '󰌗', hl = 'Include' },
-      Package = { icon = '󰏖', hl = 'Label' },
-      Class = { icon = '󰌗', hl = 'Include' },
-      Method = { icon = '', hl = 'Function' },
-      Property = { icon = '󰆧', hl = '@property' },
-      Field = { icon = '', hl = '@field' },
-      Constructor = { icon = '', hl = '@constructor' },
-      Enum = { icon = '󰒻', hl = '@number' },
-      Interface = { icon = '', hl = 'Type' },
-      Function = { icon = '󰊕', hl = 'Function' },
-      Variable = { icon = '', hl = '@variable' },
-      Constant = { icon = '', hl = 'Constant' },
-      String = { icon = '󰀬', hl = 'String' },
-      Number = { icon = '󰎠', hl = 'Number' },
-      Boolean = { icon = '', hl = 'Boolean' },
-      Array = { icon = '󰅪', hl = 'Type' },
-      Object = { icon = '󰅩', hl = 'Type' },
-      Key = { icon = '󰌋', hl = '' },
-      Null = { icon = '', hl = 'Constant' },
-      EnumMember = { icon = '', hl = 'Number' },
-      Struct = { icon = '󰌗', hl = 'Type' },
-      Event = { icon = '', hl = 'Constant' },
-      Operator = { icon = '󰆕', hl = 'Operator' },
-      TypeParameter = { icon = '󰊄', hl = 'Type' },
     },
   },
 })
