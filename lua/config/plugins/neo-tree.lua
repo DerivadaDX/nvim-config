@@ -9,10 +9,6 @@ require('neo-tree').setup({
   },
 
   default_component_configs = {
-    modified = {
-      symbol = '',
-      highlight = 'NeoTreeModified',
-    },
     git_status = {
       symbols = {
         added = '+',
