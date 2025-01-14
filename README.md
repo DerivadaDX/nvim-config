@@ -39,20 +39,38 @@ nvim/
 
 ## Plugins
 
-- **Fugitive**: Integración con Git. Archivo de configuración `fugitive.lua`.
-- **Indent-Blankline**: Plugin para visualizar indentación. Archivo de configuración `indent-blankline.lua`.
-- **Lualine**: Barra de estado personalizable. Archivo de configuración `lualine.lua`.
-- **LSP Config**: Gestor de servidores LSP para instalación y gestión sencilla. Archivo de configuración `lspconfig.lua`.
-- **Nvim-Tree**: Explorador de archivos. Archivo de configuración `nvimtree.lua`.
-- **Telescope**: Herramienta de búsqueda potente. Archivo de configuración `telescope.lua`.
-- **Treesitter**: Resaltado avanzado basado en árboles sintácticos. Archivo de configuración `treesitter.lua`.
-- **Vim-Visual-Multi**: Edición simultánea en múltiples posiciones. Archivo de configuración `vim-visual-multi.lua`.
+Listado de los plugins principales, una descripción breve y el archivo de configuración correspondiente.
+
+- **fugitive.vim**:
+  - Integración con Git.
+  - `fugitive.lua`.
+- **Indent-Blankline**:
+  - Plugin para visualizar indentación.
+  - `indent-blankline.lua`.
+- **nvim-lspconfig**:
+  - Gestor de servidores LSP para instalación y gestión sencilla.
+  - `lspconfig.lua`.
+- **lualine.nvim**:
+  - Barra de estado personalizable.
+  - `lualine.lua`.
+- **telescope.nvim**:
+  - Herramienta de búsqueda potente.
+  - `telescope.lua`.
+- **nvim-treesitter**:
+  - Resaltado avanzado basado en árboles sintácticos.
+  - `treesitter.lua`.
+- **vim-visual-multi**:
+  - Edición simultánea en múltiples posiciones.
+  - `vim-visual-multi.lua`.
+- **Diagnostics Loclist Plus for Neovim**:
+  - Muestra los diagnósticos en la lista de localizaciones.
+  - `diagnostics-loclist-plus.lua`.
 
 ### Plugins míos
 
-- **Diagnostics Loclist**: Muestra los diagnósticos en la lista de localizaciones.
-  Archivo de configuración `diagnostics-loclist.lua`.
-- **Toggle Terminal**: Abre y cierra una terminal configurable. Archivo de configuración `toggle-terminal.lua`.
+- **Toggle Terminal**:
+  - Abre y cierra una terminal configurable.
+  - `toggle-terminal.lua`.
 
 ## Commands
 
