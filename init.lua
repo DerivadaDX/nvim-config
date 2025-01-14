@@ -21,7 +21,6 @@ vim.cmd [[
   Plug 'matze/vim-move'
   Plug 'mg979/vim-visual-multi'
   Plug 'DerivadaDX/diagnostics-loclist-plus.nvim'
-  Plug 'ThePrimeagen/refactoring.nvim'
   Plug 'kevinhwang91/nvim-ufo', { 'do': 'make' }
   Plug 'kevinhwang91/promise-async'
   Plug 'luukvbaal/statuscol.nvim'
