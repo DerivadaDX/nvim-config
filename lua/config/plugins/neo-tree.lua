@@ -1,21 +1,6 @@
 require('neo-tree').setup({
   source_selector = {
     winbar = true,
-    sources = {
-      { source = 'filesystem' },
-      { source = 'buffers' },
-      { source = 'git_status' },
-    },
-  },
-
-  default_component_configs = {
-    git_status = {
-      symbols = {
-        added = '+',
-        deleted = '󰍴',
-        renamed = 'R',
-      },
-    },
   },
 
   window = {
