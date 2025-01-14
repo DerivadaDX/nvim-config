@@ -6,7 +6,6 @@ vim.cmd [[
 
   Plug 'nvim-neo-tree/neo-tree.nvim'
   Plug 'MunifTanjim/nui.nvim'
-  Plug 'nvim-tree/nvim-tree.lua'
   Plug 'nvim-tree/nvim-web-devicons'
   Plug 'Mofiqul/vscode.nvim'
   Plug 'github/copilot.vim'
