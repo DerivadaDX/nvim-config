@@ -65,6 +65,18 @@ Listado de los plugins principales, una descripción breve y el archivo de confi
 - **Diagnostics Loclist Plus for Neovim**:
   - Muestra los diagnósticos en la lista de localizaciones.
   - `diagnostics-loclist-plus.lua`.
+- **nvim-ufo**:
+  - Mejora la funcionalidad de plegado de código.
+  - `nvim-ufo.lua`.
+- **statuscol.nvim**:
+  - Permite personalizar la columna de estado.
+  - `statuscol.lua`.
+- **nvim-cmp**:
+  - Autocompletado.
+  - `nvim-cmp.lua`.
+- **Neo-tree.nvim**:
+  - Explorador de archivos.
+  - `neo-tree.lua`.
 
 ### Plugins míos
 
