@@ -1,56 +1,15 @@
 require('neo-tree').setup({
-  add_blank_line_at_top = false,
-  auto_clean_after_session_restore = false,
   close_if_last_window = false,
-  default_source = 'filesystem',
-  enable_diagnostics = true,
   enable_git_status = true,
-  enable_modified_markers = true,
-  enable_opened_markers = true,
-  enable_refresh_on_write = true,
-  enable_cursor_hijack = false,
-  git_status_async = true,
-  git_status_async_options = {
-    batch_size = 1000,
-    batch_delay = 10,
-    max_lines = 10000,
-  },
   hide_root_node = false,
-  retain_hidden_root_indent = false,
-  log_level = 'info',
-  log_to_file = true,
   open_files_in_last_window = true,
-  open_files_do_not_replace_types = { 'terminal', 'Trouble', 'qf', 'edgy' },
-  popup_border_style = 'NC',
-  resize_timer_interval = 500,
-  sort_case_insensitive = false,
-  sort_function = nil,
-  use_popups_for_input = false,
-  use_default_mappings = true,
   source_selector = {
-    winbar = true,
-    statusline = true,
-    show_scrolled_off_parent_node = false,
     sources = {
       { source = 'filesystem' },
       { source = 'buffers' },
       { source = 'git_status' },
       { source = 'dotnet_solution' }
     },
-    content_layout = 'start',
-    tabs_layout = 'equal',
-    truncation_character = '…',
-    tabs_min_width = nil,
-    tabs_max_width = nil,
-    padding = 0,
-    separator = { left = '▏', right = '▕' },
-    separator_active = nil,
-    show_separator_on_edge = false,
-    highlight_tab = 'NeoTreeTabInactive',
-    highlight_tab_active = 'NeoTreeTabActive',
-    highlight_background = 'NeoTreeTabInactive',
-    highlight_separator = 'NeoTreeTabSeparatorInactive',
-    highlight_separator_active = 'NeoTreeTabSeparatorActive',
   },
   default_component_configs = {
     container = {
@@ -77,7 +36,7 @@ require('neo-tree').setup({
       folder_empty_open = '󰷏',
       default = '*',
       highlight = 'NeoTreeFileIcon',
-      provider = function(icon, node, state)
+      provider = function(icon, node)
         if node.type == 'file' or node.type == 'terminal' then
           local success, web_devicons = pcall(require, 'nvim-web-devicons')
           local name = node.type == 'terminal' and 'terminal' or node.name
@@ -104,7 +63,7 @@ require('neo-tree').setup({
         added = '✚',
         deleted = '✖',
         modified = 'M',
-        renamed = '󰁕',
+        renamed = 'R',
         untracked = 'U',
         ignored = '',
         unstaged = '󰄱',
