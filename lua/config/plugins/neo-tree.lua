@@ -19,10 +19,6 @@ require('neo-tree').setup({
   },
 
   window = {
-    mapping_options = {
-      noremap = true,
-      nowait = true,
-    },
     mappings = {
       ['<Tab>'] = 'next_source',
       ['<S-Tab>'] = 'prev_source',
