@@ -77,6 +77,9 @@ Listado de los plugins principales, una descripción breve y el archivo de confi
 - **Neo-tree.nvim**:
   - Explorador de archivos.
   - `neo-tree.lua`.
+- **AutoSession**:
+  - Guarda y restaura sesiones automáticamente.
+  - `auto-session.lua`.
 
 ### Plugins míos
 

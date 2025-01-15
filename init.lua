@@ -30,6 +30,7 @@ vim.cmd [[
   Plug 'hrsh7th/cmp-path'
   Plug 'L3MON4D3/LuaSnip'
   Plug 'saadparwaiz1/cmp_luasnip'
+  Plug 'rmagatti/auto-session'
 
   call plug#end()
 ]]
@@ -54,6 +55,7 @@ require('config.plugins.toggle-terminal')
 require('config.plugins.nvim-ufo')
 require('config.plugins.statuscol')
 require('config.plugins.nvim-cmp')
+require('config.plugins.auto-session')
 
 -- ==============================
 --       Carga de commands
