@@ -20,5 +20,5 @@ require('neo-tree').setup({
   },
 })
 
-vim.keymap.set('n', '<C-b>', ':Neotree toggle<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-b>', ':Neotree toggle last<CR>', { noremap = true, silent = true })
 
