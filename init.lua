@@ -43,6 +43,7 @@ vim.g.mapleader = ' '
 require('config.diagnostic')
 require('config.tabs-and-indentation')
 require('config.plugins.neo-tree')
+require('config.plugins.copilot')
 require('config.plugins.treesitter')
 require('config.plugins.lspconfig')
 require('config.plugins.indent-blankline')

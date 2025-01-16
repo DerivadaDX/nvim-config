@@ -80,6 +80,9 @@ Listado de los plugins principales, una descripción breve y el archivo de confi
 - **AutoSession**:
   - Guarda y restaura sesiones automáticamente.
   - `auto-session.lua`.
+- **GitHub Copilot for Vim and Neovim**:
+  - Integración con GitHub Copilot.
+  - `copilot.lua`.
 
 ### Plugins míos
 
