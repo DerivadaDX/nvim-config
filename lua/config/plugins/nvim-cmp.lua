@@ -53,7 +53,7 @@ cmp.setup({
         nvim_lsp = '[LSP]',
         luasnip = '[Snippet]',
         buffer = '[Buffer]',
-        path = '[Path]'
+        path = '[Path]',
       })[entry.source.name]
       return vim_item
     end
