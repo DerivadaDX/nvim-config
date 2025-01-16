@@ -39,50 +39,51 @@ nvim/
 
 ## Plugins
 
-Listado de los plugins principales, una descripción breve y el archivo de configuración correspondiente.
+Listado de los plugins principales ordenados alfabéticamente, una descripción breve y el archivo de configuración
+correspondiente.
 
-- **fugitive.vim**:
-  - Integración con Git.
-  - `fugitive.lua`.
-- **Indent-Blankline**:
-  - Plugin para visualizar indentación.
-  - `indent-blankline.lua`.
-- **nvim-lspconfig**:
-  - Gestor de servidores LSP para instalación y gestión sencilla.
-  - `lspconfig.lua`.
-- **lualine.nvim**:
-  - Barra de estado personalizable.
-  - `lualine.lua`.
-- **telescope.nvim**:
-  - Herramienta de búsqueda potente.
-  - `telescope.lua`.
-- **nvim-treesitter**:
-  - Resaltado avanzado basado en árboles sintácticos.
-  - `treesitter.lua`.
-- **vim-visual-multi**:
-  - Edición simultánea en múltiples posiciones.
-  - `vim-visual-multi.lua`.
+- **AutoSession**:
+  - Guarda y restaura sesiones automáticamente.
+  - `auto-session.lua`.
 - **Diagnostics Loclist Plus for Neovim**:
   - Muestra los diagnósticos en la lista de localizaciones.
   - `diagnostics-loclist-plus.lua`.
+- **fugitive.vim**:
+  - Integración con Git.
+  - `fugitive.lua`.
+- **GitHub Copilot for Vim and Neovim**:
+  - Integración con GitHub Copilot.
+  - `copilot.lua`.
+- **Indent-Blankline**:
+  - Plugin para visualizar indentación.
+  - `indent-blankline.lua`.
+- **lualine.nvim**:
+  - Barra de estado personalizable.
+  - `lualine.lua`.
+- **Neo-tree.nvim**:
+  - Explorador de archivos.
+  - `neo-tree.lua`.
+- **nvim-cmp**:
+  - Autocompletado.
+  - `nvim-cmp.lua`.
+- **nvim-lspconfig**:
+  - Gestor de servidores LSP para instalación y gestión sencilla.
+  - `lspconfig.lua`.
+- **nvim-treesitter**:
+  - Resaltado avanzado basado en árboles sintácticos.
+  - `treesitter.lua`.
 - **nvim-ufo**:
   - Mejora la funcionalidad de plegado de código.
   - `nvim-ufo.lua`.
 - **statuscol.nvim**:
   - Permite personalizar la columna de estado.
   - `statuscol.lua`.
-- **nvim-cmp**:
-  - Autocompletado.
-  - `nvim-cmp.lua`.
-- **Neo-tree.nvim**:
-  - Explorador de archivos.
-  - `neo-tree.lua`.
-- **AutoSession**:
-  - Guarda y restaura sesiones automáticamente.
-  - `auto-session.lua`.
-- **GitHub Copilot for Vim and Neovim**:
-  - Integración con GitHub Copilot.
-  - `copilot.lua`.
+- **telescope.nvim**:
+  - Herramienta de búsqueda potente.
+  - `telescope.lua`.
+- **vim-visual-multi**:
+  - Edición simultánea en múltiples posiciones.
+  - `vim-visual-multi.lua`.
 
 ### Plugins míos
 
