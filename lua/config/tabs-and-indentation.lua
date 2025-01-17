@@ -2,6 +2,7 @@ local DEFAULT_TAB_SIZE = 4
 
 local tab_sizes = {
   csharp = 4,
+  css = 2,
   html = 2,
   javascript = 2,
   json = 2,

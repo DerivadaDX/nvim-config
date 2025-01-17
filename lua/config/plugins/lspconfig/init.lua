@@ -1,4 +1,5 @@
 local lsp_servers = {
+  'cssls',
   'emmet_ls',
   'html',
   'lua_ls',
