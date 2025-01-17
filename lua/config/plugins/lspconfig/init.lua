@@ -14,7 +14,7 @@ local config_path = vim.fn.stdpath('config') .. '/lua/config/plugins/lspconfig/l
 
 for _, lsp in ipairs(lsp_servers) do
   local config_file = config_path .. lsp .. '.lua'
-  local exists_config_file = vim.fn.filereadable(config_file)
+  local exists_config_file = vim.fn.filereadable(config_file) ~= 0
 
   if exists_config_file then
     local config = dofile(config_file)
