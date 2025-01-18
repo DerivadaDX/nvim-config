@@ -31,6 +31,7 @@ vim.cmd [[
   Plug 'L3MON4D3/LuaSnip'
   Plug 'saadparwaiz1/cmp_luasnip'
   Plug 'rmagatti/auto-session'
+  Plug 'lewis6991/gitsigns.nvim'
 
   call plug#end()
 ]]
@@ -57,6 +58,7 @@ require('config.plugins.nvim-ufo')
 require('config.plugins.statuscol')
 require('config.plugins.nvim-cmp')
 require('config.plugins.auto-session')
+require('config.plugins.gitsigns')
 
 -- ==============================
 --       Carga de commands

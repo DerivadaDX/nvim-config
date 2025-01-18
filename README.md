@@ -54,6 +54,9 @@ correspondiente.
 - **GitHub Copilot for Vim and Neovim**:
   - Integración con GitHub Copilot.
   - `copilot.lua`.
+- **gitsigns.nvim**:
+  - Muestra los cambios en el código.
+  - `gitsigns.lua`.
 - **Indent-Blankline**:
   - Plugin para visualizar indentación.
   - `indent-blankline.lua`.
