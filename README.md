@@ -48,9 +48,6 @@ correspondiente.
 - **Diagnostics Loclist Plus for Neovim**:
   - Muestra los diagnósticos en la lista de localizaciones.
   - `diagnostics-loclist-plus.lua`.
-- **fugitive.vim**:
-  - Integración con Git.
-  - `fugitive.lua`.
 - **GitHub Copilot for Vim and Neovim**:
   - Integración con GitHub Copilot.
   - `copilot.lua`.

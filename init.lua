@@ -17,7 +17,6 @@ vim.cmd [[
   Plug 'nvim-lualine/lualine.nvim'
   Plug 'nvim-telescope/telescope.nvim'
   Plug 'nvim-lua/plenary.nvim'
-  Plug 'tpope/vim-fugitive'
   Plug 'matze/vim-move'
   Plug 'mg979/vim-visual-multi'
   Plug 'DerivadaDX/diagnostics-loclist-plus.nvim'
@@ -50,7 +49,6 @@ require('config.plugins.lspconfig')
 require('config.plugins.indent-blankline')
 require('config.plugins.lualine')
 require('config.plugins.telescope')
-require('config.plugins.fugitive')
 require('config.plugins.vim-visual-multi')
 require('config.plugins.diagnostics-loclist-plus')
 require('config.plugins.toggle-terminal')
