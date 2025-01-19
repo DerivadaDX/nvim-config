@@ -1,7 +1,7 @@
 -- ==============================
 --            Plugins
 -- ==============================
-vim.cmd [[
+vim.cmd([[
   call plug#begin('~/.vim/plugged')
 
   Plug 'nvim-neo-tree/neo-tree.nvim'
@@ -33,7 +33,7 @@ vim.cmd [[
   Plug 'lewis6991/gitsigns.nvim'
 
   call plug#end()
-]]
+]])
 
 -- ==============================
 --        Carga de configs
