@@ -23,8 +23,8 @@ local mapping_settings = { noremap = true, silent = true }
 
 vim.keymap.set('n', '<C-f>', ':Telescope live_grep<CR>', mapping_settings)
 vim.keymap.set('n', '<C-t>', ':Telescope find_files<CR>', mapping_settings)
-vim.keymap.set('n', '<leader>gb', ':Telescope git_branches<CR>', mapping_settings)
-vim.keymap.set('n', '<leader>gc', ':Telescope git_commits<CR>', mapping_settings)
-vim.keymap.set('n', '<leader>gs', ':Telescope git_status<CR>', mapping_settings)
-vim.keymap.set('n', '<leader>ld', ':Telescope diagnostics<CR>', mapping_settings)
+vim.keymap.set('n', '<leader>tgb', ':Telescope git_branches<CR>', mapping_settings)
+vim.keymap.set('n', '<leader>tgc', ':Telescope git_commits<CR>', mapping_settings)
+vim.keymap.set('n', '<leader>tgs', ':Telescope git_status<CR>', mapping_settings)
+vim.keymap.set('n', '<leader>tld', ':Telescope diagnostics<CR>', mapping_settings)
 
