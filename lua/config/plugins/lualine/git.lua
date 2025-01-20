@@ -7,6 +7,20 @@ local SYMBOLS = {
   error = '✗',
 }
 
+local function get_current_branch()
+  local result = nil
+  local job = Job:new({
+    command = 'git',
+    args = { 'branch', '--show-current' },
+    on_exit = function(j)
+      local output = j:result()
+      result = output[1]
+    end,
+  })
+  job:sync()
+  return result
+end
+
 local function build_sync_status(unpulled, unpushed)
   local status = string.format('%s%d %s%d',
     SYMBOLS.unpulled, unpulled,
@@ -44,8 +58,11 @@ local function sync_status()
     return cached_status
   end
 
-  local unpulled = run_git_command({ 'rev-list', '--count', 'HEAD..origin/main' })
-  local unpushed = run_git_command({ 'rev-list', '--count', 'origin/main..HEAD' })
+  local current_branch = get_current_branch()
+  local origin_branch = 'origin/' .. current_branch
+
+  local unpulled = run_git_command({ 'rev-list', '--count', 'HEAD..' .. origin_branch })
+  local unpushed = run_git_command({ 'rev-list', '--count', origin_branch .. '..HEAD' })
 
   local commands_succeeded = unpulled ~= nil and unpushed ~= nil
   local status
