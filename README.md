@@ -81,6 +81,9 @@ correspondiente.
 - **telescope.nvim**:
   - Herramienta de búsqueda potente.
   - `telescope.lua`.
+- **vim-floaterm**:
+  - Terminal flotante.
+  - `vim-floaterm.lua`.
 - **vim-visual-multi**:
   - Edición simultánea en múltiples posiciones.
   - `vim-visual-multi.lua`.

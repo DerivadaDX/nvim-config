@@ -31,6 +31,7 @@ vim.cmd([[
   Plug 'saadparwaiz1/cmp_luasnip'
   Plug 'rmagatti/auto-session'
   Plug 'lewis6991/gitsigns.nvim'
+  Plug 'voldikss/vim-floaterm'
 
   call plug#end()
 ]])
@@ -57,6 +58,7 @@ require('config.plugins.statuscol')
 require('config.plugins.nvim-cmp')
 require('config.plugins.auto-session')
 require('config.plugins.gitsigns')
+require('config.plugins.vim-floaterm')
 
 -- ==============================
 --       Carga de commands
@@ -80,8 +82,10 @@ vim.opt.listchars = { tab = '→ ', trail = '·' }
 vim.opt.background = 'dark'
 vim.opt.colorcolumn = '120'
 
-vim.cmd 'syntax on'
-vim.cmd 'filetype plugin indent on'
-vim.cmd 'colorscheme vscode'
-vim.cmd 'highlight ColorColumn guibg=#404040'
+vim.cmd('syntax on')
+vim.cmd('filetype plugin indent on')
+vim.cmd('colorscheme vscode')
+vim.cmd('highlight ColorColumn guibg=#404040')
+
+vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
