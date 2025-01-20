@@ -12,10 +12,10 @@ gitsigns.setup({
   max_file_length = 40000,
 
   signs = {
-    add          = { text = '│' },
-    change       = { text = '│' },
-    delete       = { text = '_' },
-    topdelete    = { text = '‾' },
+    add = { text = '│' },
+    change = { text = '│' },
+    delete = { text = '_' },
+    topdelete = { text = '‾' },
     changedelete = { text = '~' },
   },
 
