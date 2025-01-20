@@ -9,7 +9,7 @@ require('lualine').setup({
   sections = {
     lualine_b = {
       {
-        git.sync_status,
+        git.get_sync_status,
         cond = function() return vim.fn.isdirectory('.git') ~= 0 end
       },
       'branch',
