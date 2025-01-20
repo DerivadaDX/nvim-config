@@ -17,7 +17,6 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
       específico y sus atajos de teclado.
     - `diagnostic.lua`: Configuración de diagnósticos.
     - `tabs-and-indentations.lua`: Configuración de tabulaciones y sangrías.
-  - `plugins/`: Contiene plugins creados por mí.
 
 ```plaintext
 nvim/
@@ -32,9 +31,6 @@ nvim/
     │   ├── plugins/
     │       ├── de-un-plugin.lua
     │       ├── de-otro-plugin.lua
-    ├── plugins/
-    │   ├── un-plugin.lua
-    │   ├── otro-plugin.lua
 ```
 
 ## Plugins
@@ -87,12 +83,6 @@ correspondiente.
 - **vim-visual-multi**:
   - Edición simultánea en múltiples posiciones.
   - `vim-visual-multi.lua`.
-
-### Plugins míos
-
-- **Toggle Terminal**:
-  - Abre y cierra una terminal configurable.
-  - `toggle-terminal.lua`.
 
 ## Commands
 
