@@ -14,7 +14,8 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
   - `commands/`: Contiene scripts que definen comandos personalizados.
   - `config/`: Incluye configuraciones generales y ajustes para plugins.
     - `config/plugins/`: Subdirectorio dedicado a los plugins. Cada archivo contiene configuración para un plugin
-      específico y sus atajos de teclado.
+      específico y sus atajos de teclado. Algunos plugins podrían llevar varios archivos de configuración y en ese caso
+      se agrupan en un subdirectorio con el nombre del plugin.
     - `diagnostic.lua`: Configuración de diagnósticos.
     - `tabs-and-indentations.lua`: Configuración de tabulaciones y sangrías.
 
@@ -26,11 +27,14 @@ nvim/
     │   ├── un-command.lua
     │   ├── otro-command.lua
     ├── config/
-    │   ├── una-cosa-de-nvim.lua
-    │   ├── otra-cosa-de-nvim.lua
-    │   ├── plugins/
-    │       ├── de-un-plugin.lua
-    │       ├── de-otro-plugin.lua
+        ├── una-cosa-de-nvim.lua
+        ├── otra-cosa-de-nvim.lua
+        ├── plugins/
+            ├── un-plugin/
+            │   ├── init.lua
+            │   ├── algo-de-este-plugin.lua
+            ├── de-un-plugin.lua
+            ├── de-otro-plugin.lua
 ```
 
 ## Plugins
