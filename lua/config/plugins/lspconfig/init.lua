@@ -1,4 +1,4 @@
-local lsp_servers = {
+local servers = {
   'cssls',
   'emmet_ls',
   'html',
@@ -8,14 +8,14 @@ local lsp_servers = {
 
 require('mason').setup()
 require('mason-lspconfig').setup({
-  ensure_installed = lsp_servers,
+  ensure_installed = servers,
 })
 
 local lspconfig = require('lspconfig')
 local capabilities = require('config.plugins.lspconfig.capabilities')
 local config_path = vim.fn.stdpath('config') .. '/lua/config/plugins/lspconfig/lsp/'
 
-for _, lsp in ipairs(lsp_servers) do
+for _, lsp in ipairs(servers) do
   local config_file = config_path .. lsp .. '.lua'
   local exists_config_file = vim.fn.filereadable(config_file) ~= 0
 
@@ -43,3 +43,4 @@ local mapping_settings = { noremap = true, silent = true }
 vim.keymap.set('n', '<leader>kd', format_and_insert_final_newline, mapping_settings)
 vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, mapping_settings)
 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, mapping_settings)
+
