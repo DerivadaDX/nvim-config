@@ -3,6 +3,11 @@ local config = {
   flags = {
     debounce_text_changes = 150,
   },
+  init_options = {
+    preferences = {
+      quotePreference = 'single',
+    },
+  },
   handlers = {
     ['textDocument/publishDiagnostics'] = function(_, result, ctx)
       if result and result.diagnostics then
