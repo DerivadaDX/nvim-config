@@ -1,8 +1,8 @@
 return {
   {
-    "LazyVim/LazyVim",
+    'LazyVim/LazyVim',
     opts = {
-      colorscheme = "vscode",
+      colorscheme = 'vscode',
     },
   },
 }
