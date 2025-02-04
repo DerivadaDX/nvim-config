@@ -4,3 +4,17 @@ vim.opt.encoding = 'utf-8'
 vim.opt.fileencoding = 'utf-8'
 vim.opt.listchars = { tab = '→ ', trail = '·' }
 vim.opt.colorcolumn = '120'
+
+vim.diagnostic.config({
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '',
+      [vim.diagnostic.severity.WARN] = '',
+      [vim.diagnostic.severity.INFO] = '',
+      [vim.diagnostic.severity.HINT] = '',
+    },
+  },
+  underline = true,
+  severity_sort = true,
+  update_in_insert = false,
+})
