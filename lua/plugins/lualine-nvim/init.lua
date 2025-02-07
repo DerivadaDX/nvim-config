@@ -13,7 +13,7 @@ return {
         lualine_a = { 'mode' },
         lualine_b = {
           {
-            require('plugins.lualine.git').get_sync_status,
+            require('plugins.lualine-nvim.git').get_sync_status,
             cond = function()
               return vim.fn.isdirectory('.git') ~= 0
             end,
