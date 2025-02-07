@@ -2,7 +2,7 @@ local scan = require('plenary.scandir')
 
 local servers = {}
 
-local servers_path = 'plugins.lspconfig.servers'
+local servers_path = 'plugins.nvim-lspconfig.servers'
 local files = scan.scan_dir(vim.fn.stdpath('config') .. '/lua/' .. servers_path:gsub('%.', '/'), { depth = 1 })
 
 for _, file in ipairs(files) do
@@ -20,5 +20,8 @@ return {
   dependencies = { 'williamboman/mason-lspconfig.nvim' },
   opts = {
     servers = servers,
+    diagnostics = {
+      virtual_text = false,
+    },
   },
 }
