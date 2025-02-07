@@ -1,3 +1,4 @@
+local git_utils = require('plugins.lualine-nvim.git-utils')
 local icons = LazyVim.config.icons
 
 return {
@@ -13,7 +14,7 @@ return {
         lualine_a = { 'mode' },
         lualine_b = {
           {
-            require('plugins.lualine-nvim.git').get_sync_status,
+            git_utils.get_sync_status,
             cond = function()
               return vim.fn.isdirectory('.git') ~= 0
             end,
