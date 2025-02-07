@@ -45,8 +45,15 @@ return {
           { LazyVim.lualine.pretty_path() },
         },
         lualine_x = { 'encoding', 'fileformat', 'filetype' },
-        lualine_y = { 'progress' },
-        lualine_z = { 'location' },
+        lualine_y = {
+          { 'progress', separator = ' ', padding = { left = 1, right = 0 } },
+          { 'location', padding = { left = 0, right = 1 } },
+        },
+        lualine_z = {
+          function()
+            return ' ' .. os.date('%R')
+          end,
+        },
       },
     },
   },
