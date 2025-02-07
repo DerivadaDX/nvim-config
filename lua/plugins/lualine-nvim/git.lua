@@ -36,16 +36,13 @@ local function has_remote_branch(branch)
 end
 
 local function build_sync_status(unpulled, unpushed)
-  local status = string.format('%s%d %s%d',
-    SYMBOLS.unpulled, unpulled,
-    SYMBOLS.unpushed, unpushed
-  )
+  local status = string.format('%s%d %s%d', SYMBOLS.unpulled, unpulled, SYMBOLS.unpushed, unpushed)
   return status
 end
 
 local cache = {
   status = build_sync_status(0, 0),
-  last_update = 0
+  last_update = 0,
 }
 
 local function run_git_command(args)
@@ -99,6 +96,5 @@ local function get_sync_status()
 end
 
 return {
-  get_sync_status = get_sync_status
+  get_sync_status = get_sync_status,
 }
-
