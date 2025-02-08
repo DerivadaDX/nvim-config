@@ -2,10 +2,18 @@
 
 vim.api.nvim_create_autocmd({ 'BufWinLeave' }, {
   pattern = '*',
-  command = 'mkview',
+  callback = function()
+    if vim.fn.empty(vim.fn.expand('%')) == 0 then
+      vim.cmd('mkview')
+    end
+  end,
 })
 
 vim.api.nvim_create_autocmd({ 'BufWinEnter' }, {
   pattern = '*',
-  command = 'silent! loadview',
+  callback = function()
+    if vim.fn.empty(vim.fn.expand('%')) == 0 then
+      vim.cmd('silent! loadview')
+    end
+  end,
 })
