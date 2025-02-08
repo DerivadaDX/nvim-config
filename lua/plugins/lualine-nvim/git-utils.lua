@@ -8,6 +8,11 @@ local SYMBOLS = {
   no_remote = '⤒⤒',
 }
 
+local cache = {
+  status = nil,
+  last_update = 0,
+}
+
 local function get_current_branch()
   local result = nil
   local job = Job:new({
@@ -35,19 +40,6 @@ local function has_remote_branch(branch)
   return result
 end
 
-local function build_sync_status(unpulled, unpushed)
-  local status = string.format('%s%d %s%d',
-    SYMBOLS.unpulled, unpulled,
-    SYMBOLS.unpushed, unpushed
-  )
-  return status
-end
-
-local cache = {
-  status = build_sync_status(0, 0),
-  last_update = 0
-}
-
 local function run_git_command(args)
   local result = nil
   local job = Job:new({
@@ -58,24 +50,29 @@ local function run_git_command(args)
       result = tonumber(output[1]) or 0
     end,
   })
-
   job:sync()
   return result
 end
 
-local function get_sync_status()
+local function build_sync_status(unpulled, unpushed)
+  local status = string.format('%s%d %s%d', SYMBOLS.unpulled, unpulled, SYMBOLS.unpushed, unpushed)
+  return status
+end
+
+local M = {}
+
+function M.get_sync_status()
   local current_time = os.time()
   local cache_is_valid = current_time - cache.last_update <= TTL_SECONDS
 
   if cache_is_valid then
-    local cached_status = cache.status
-    return cached_status
+    return cache.status
   end
 
   local current_branch = get_current_branch()
   local remote_exists = has_remote_branch(current_branch)
-
   local status
+
   if not remote_exists then
     status = SYMBOLS.no_remote
   else
@@ -84,7 +81,6 @@ local function get_sync_status()
     local unpushed = run_git_command({ 'rev-list', '--count', origin_branch .. '..HEAD' })
 
     local commands_succeeded = unpulled ~= nil and unpushed ~= nil
-
     if commands_succeeded then
       status = build_sync_status(unpulled, unpushed)
     else
@@ -98,7 +94,4 @@ local function get_sync_status()
   return status
 end
 
-return {
-  get_sync_status = get_sync_status
-}
-
+return M

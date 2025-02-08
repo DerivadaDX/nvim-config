@@ -40,4 +40,3 @@ end
 
 vim.api.nvim_create_user_command('CompilarPdf', compilar_pdf_de_archivo_actual, {})
 vim.api.nvim_create_user_command('VerPdf', ver_pdf_de_archivo_actual, {})
-

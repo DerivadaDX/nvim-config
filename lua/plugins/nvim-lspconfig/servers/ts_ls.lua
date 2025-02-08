@@ -21,4 +21,3 @@ local config = {
 }
 
 return config
-
