@@ -4,6 +4,7 @@ return {
     ensure_installed = {
       'cssls',
       'emmet_ls',
+      'gopls',
       'html',
       'lua_ls',
       'ts_ls',
