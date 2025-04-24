@@ -8,6 +8,7 @@ return {
       adapters = {
         ['neotest-golang'] = {
           runner = 'gotestsum',
+          go_test_args = { '-v', '-count=1' },
         },
       },
     },
