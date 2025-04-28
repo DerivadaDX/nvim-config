@@ -17,6 +17,7 @@ vim.diagnostic.config({
 
 vim.g.ai_cmp = false
 
+vim.opt.relativenumber = false
 vim.opt.colorcolumn = '120'
 vim.opt.fileencoding = 'utf-8'
 vim.opt.encoding = 'utf-8'
