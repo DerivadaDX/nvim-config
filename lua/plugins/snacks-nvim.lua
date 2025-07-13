@@ -1,19 +1,28 @@
 return {
   'folke/snacks.nvim',
-  opts = {
-    terminal = {
-      shell = 'C:\\PROGRA~1\\Git\\bin\\bash.exe',
-    },
-    dashboard = {
-      preset = {
-        header = [[
+  opts = function()
+    local is_windows = vim.fn.has('win32') == 1
+
+    local terminal = nil
+    if is_windows then
+      terminal = {
+        shell = 'C:\\PROGRA~1\\Git\\bin\\bash.exe',
+      }
+    end
+
+    return {
+      terminal = terminal,
+      dashboard = {
+        preset = {
+          header = [[
 ██████╗ ███████╗██████╗ ██╗██╗   ██╗ █████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗
 ██╔══██╗██╔════╝██╔══██╗██║██║   ██║██╔══██╗██╔══██╗██╔══██╗██╔══██╗╚██╗██╔╝
 ██║  ██║█████╗  ██████╔╝██║██║   ██║███████║██║  ██║███████║██║  ██║ ╚███╔╝ 
 ██║  ██║██╔══╝  ██╔══██╗██║╚██╗ ██╔╝██╔══██║██║  ██║██╔══██║██║  ██║ ██╔██╗ 
 ██████╔╝███████╗██║  ██║██║ ╚████╔╝ ██║  ██║██████╔╝██║  ██║██████╔╝██╔╝ ██╗
 ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝  ╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝]],
+        },
       },
-    },
-  },
+    }
+  end,
 }
