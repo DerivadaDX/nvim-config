@@ -1,10 +1,10 @@
-local function path_join(...)
-  local separator = package.config:sub(1, 1) -- Obtiene el separador del sistema operativo
+local PATH_SEPARATOR = package.config:sub(1, 1) -- Cache the separator at module level
 
+local function path_join(...)
   local result = ''
   for i, part in ipairs({ ... }) do
     if i > 1 then
-      result = result .. separator
+      result = result .. PATH_SEPARATOR
     end
     result = result .. part
   end
