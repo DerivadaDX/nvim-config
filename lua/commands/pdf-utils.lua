@@ -1,6 +1,21 @@
+local PATH_SEPARATOR = package.config:sub(1, 1) -- Cache the separator at module level
+
+local function path_join(...)
+  local result = ''
+  for i, part in ipairs({ ... }) do
+    if i > 1 then
+      result = result .. PATH_SEPARATOR
+    end
+    result = result .. part
+  end
+
+  return result
+end
+
 local function get_output_directory()
   local filename = vim.fn.expand('%:t:r')
-  local path = vim.fn.fnamemodify(vim.fn.getcwd(), ':p') .. 'latex\\' .. filename
+  local current_dir = vim.fn.fnamemodify(vim.fn.getcwd(), ':p')
+  local path = path_join(current_dir, 'latex', filename)
   return path
 end
 
@@ -30,9 +45,15 @@ local function ver_pdf_de_archivo_actual()
     return
   end
 
-  local filename = vim.fn.expand('%:t:r')
-  local filepath = get_output_directory() .. '\\' .. filename .. '.pdf'
-  local cmd = string.format('brave --incognito %s', vim.fn.shellescape(filepath))
+  local browser_executable = 'brave-browser'
+  if vim.fn.executable(browser_executable) ~= 1 then
+    browser_executable = 'brave'
+  end
+
+  local output_directory = get_output_directory()
+  local filename = vim.fn.expand('%:t:r') .. '.pdf'
+  local filepath = path_join(output_directory, filename)
+  local cmd = string.format('%s --incognito %s', browser_executable, vim.fn.shellescape(filepath))
 
   vim.fn.system(cmd)
   print('PDF abierto en Brave...')
