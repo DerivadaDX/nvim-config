@@ -41,7 +41,6 @@ return {
         },
         'diagnostics',
       },
-
       lualine_c = {
         LazyVim.lualine.root_dir(),
         { LazyVim.lualine.pretty_path() },
