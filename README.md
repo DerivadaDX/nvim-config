@@ -5,6 +5,7 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
 ## Requisitos previos
 
 - **Administrador de plugins**: [lazy.nvim](https://github.com/folke/lazy.nvim).
+- CLI de tree-sitter: `npm install -g tree-sitter-cli`.
 
 ## Estructura
 
@@ -32,33 +33,6 @@ nvim/
         │   ├── algo-de-este-plugin.lua
         ├── nombre-de-otro-plugin.lua
 ```
-
-## Plugins
-
-Listado, en orden alfabético, de los plugins con configuraciones adicionales a las de LazyVim y de los instalados por
-fuera de LazyVim, una descripción breve y el archivo de configuración correspondiente.
-
-- **LazyVim**:
-  - Configuración base para Neovim.
-  - `lazyvim.lua`.
-- **mason-lspconfig.nvim**:
-  - Gestor de servidores LSP.
-  - `mason-lspconfig-nvim.lua`.
-- **neo-tree.nvim**:
-  - Explorador de archivos.
-  - `neo-tree-nvim.lua`.
-- **snacks.nvim**:
-  - Configuración de terminal.
-  - `snacks-nvim.lua`.
-- **vim-visual-multi**:
-  - Edición simultánea en múltiples posiciones. No viene con LazyVim.
-  - `vim-visual-multi.lua`.
-- **lualine.nvim**:
-  - Barra de estado personalizable.
-  - `lualine-nvim/init.lua`.
-- **nvim-lspconfig**:
-  - Configuración de servidores LSP.
-  - `nvim-lspconfig/init.lua`.
 
 ## Commands
 
