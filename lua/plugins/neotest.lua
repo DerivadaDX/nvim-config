@@ -2,7 +2,8 @@ return {
   {
     'nvim-neotest/neotest',
     dependencies = {
-      'fredrikaverpil/neotest-golang',
+      { 'fredrikaverpil/neotest-golang', ft = 'go' },
+      { 'Nsidorenco/neotest-vstest', ft = 'cs' },
     },
     opts = {
       adapters = {
@@ -10,6 +11,7 @@ return {
           runner = 'gotestsum',
           go_test_args = { '-v', '-count=1' },
         },
+        ['neotest-vstest'] = {},
       },
     },
   },
