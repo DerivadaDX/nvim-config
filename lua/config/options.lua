@@ -28,7 +28,7 @@ vim.opt.relativenumber = false
 vim.opt.colorcolumn = '120'
 vim.opt.fileencoding = 'utf-8'
 vim.opt.encoding = 'utf-8'
-vim.opt.listchars = { tab = '→ ', trail = '·' }
+vim.opt.listchars = { space = '·', tab = '→ ', trail = '·' }
 vim.opt.runtimepath:append(nvim_data_path .. '/site/')
 vim.opt.spellfile = nvim_data_path .. '/site/spell/es.utf-8.add'
 vim.opt.spelllang = { 'en', 'es' }
