@@ -1,5 +1,4 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
-local nvim_data_path = vim.fn.stdpath('data')
 
 -- Configuración de apariencia de diagnósticos
 vim.diagnostic.config({
@@ -26,9 +25,11 @@ vim.g.ai_cmp = false
 -- Configuraciones varias de Neovim
 vim.opt.relativenumber = false
 vim.opt.colorcolumn = '120'
-vim.opt.fileencoding = 'utf-8'
-vim.opt.encoding = 'utf-8'
 vim.opt.listchars = { space = '·', tab = '→ ', trail = '·' }
-vim.opt.runtimepath:append(nvim_data_path .. '/site/')
-vim.opt.spellfile = nvim_data_path .. '/site/spell/es.utf-8.add'
+
+-- Configuración de spellcheck
+local spellfile = vim.fn.has('win32') == 1 and 'D:/Media/Docs/spell/es.utf-8.add'
+  or vim.fn.expand('~/Drives/Datos/Media/Docs/spell/es.utf-8.add')
+
+vim.opt.spellfile = spellfile
 vim.opt.spelllang = { 'en', 'es' }
