@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## [2.1.0](https://github.com/DerivadaDX/nvim-config/compare/v2.0.0...v2.1.0) (2026-03-13)
+
+
+### Features
+
+* **autocmds:** agregado de keymap para compilar proyectos .NET ([48a62c4](https://github.com/DerivadaDX/nvim-config/commit/48a62c46e1bb33f6143fae4b80efa3d131e8b1f7))
+* **commands:** creación de comandos :Wa y :WA ([9c580a5](https://github.com/DerivadaDX/nvim-config/commit/9c580a5ac383994d4bd4e2c5feeeb8da82d6927e))
+* **config:** cambio de números de línea a modo absoluto ([#19](https://github.com/DerivadaDX/nvim-config/issues/19)) ([d0a5e1e](https://github.com/DerivadaDX/nvim-config/commit/d0a5e1edc7388ad3c9ab368d31b67b4c5597791f))
+* **config:** cambio directorio de diccionario spellcheck ([52a16bd](https://github.com/DerivadaDX/nvim-config/commit/52a16bd3f63bb8a88d4505502381341cc10f4514))
+* **conform:** seteo de latexindent como formatter de archivos .tex ([#22](https://github.com/DerivadaDX/nvim-config/issues/22)) ([ac1f6ae](https://github.com/DerivadaDX/nvim-config/commit/ac1f6aef7ccda0456f881a477d90af0fa2904fbd))
+* **copilot-chat-nvim:** configuración de Claude 3.5 como modelo por defecto ([#10](https://github.com/DerivadaDX/nvim-config/issues/10)) ([ae1798a](https://github.com/DerivadaDX/nvim-config/commit/ae1798a5aa5b6e77d2e81e96182ee9d9617626ad))
+* **keymaps:** configuración de mapping <C-d> en modo visual ([#14](https://github.com/DerivadaDX/nvim-config/issues/14)) ([0a8a181](https://github.com/DerivadaDX/nvim-config/commit/0a8a181b02b60bce5c9e88ae3c04162b12f91a46))
+* **lsp:** configuración de golang ([#9](https://github.com/DerivadaDX/nvim-config/issues/9)) ([8fb4a4b](https://github.com/DerivadaDX/nvim-config/commit/8fb4a4b224420e7bea73ec4da1fcadf6bb8a7333))
+* **lsp:** configuración de gopls para no mostrar placeholders ([#11](https://github.com/DerivadaDX/nvim-config/issues/11)) ([d1fe7cf](https://github.com/DerivadaDX/nvim-config/commit/d1fe7cf3471a6248abf2c1aa6936476035720ae3))
+* **pdf-utils:** adaptación para que los comandos funcionen en linux y windows ([#21](https://github.com/DerivadaDX/nvim-config/issues/21)) ([feb9c4e](https://github.com/DerivadaDX/nvim-config/commit/feb9c4e6cd9ae44dff4e3d7b1be84e841e7a2531))
+* **plugins:** configuración de goimports como formateador por defecto de archivos go ([#13](https://github.com/DerivadaDX/nvim-config/issues/13)) ([ec6abe8](https://github.com/DerivadaDX/nvim-config/commit/ec6abe82e43ab7f8600bbdc4e7717cd9f6e8ecf6))
+* **plugins:** configuración de herramientas de debug para Go ([#17](https://github.com/DerivadaDX/nvim-config/issues/17)) ([2cdb1c3](https://github.com/DerivadaDX/nvim-config/commit/2cdb1c3d82fa6b062fb184f3420e52f5426ce329))
+* **plugins:** configuración de herramientas de tests para Go ([#16](https://github.com/DerivadaDX/nvim-config/issues/16)) ([8b6e273](https://github.com/DerivadaDX/nvim-config/commit/8b6e273ecbc83a89d78b4c1fb6e2ad11311cf1c0))
+* **plugins:** habilitación de extras para programar con c ([0fbd732](https://github.com/DerivadaDX/nvim-config/commit/0fbd732c818fce91403e7c0859c837bf8c48e791))
+* **plugins:** habilitación extras para programar en c# ([5e3d299](https://github.com/DerivadaDX/nvim-config/commit/5e3d29961a796f78682c0e9d2af0c3f1db5d29eb))
+* **plugins:** keymaps para aceptar parcialmente las sugerencias de copilot ([38b5729](https://github.com/DerivadaDX/nvim-config/commit/38b572952b454a8b354050453d5c73beedd0ec04))
+* **plugins:** se eliminó configuración de copilot chat ([e873b5d](https://github.com/DerivadaDX/nvim-config/commit/e873b5dced1448bbbd1ae91f74649c6bb5501149))
+* **snacks:** configuración de terminal para linux ([#20](https://github.com/DerivadaDX/nvim-config/issues/20)) ([dee98f2](https://github.com/DerivadaDX/nvim-config/commit/dee98f2dc28255a8946f7c95ca3e926096444d76))
+
+
+### Bug Fixes
+
+* **lang/csharp:** se configura correctamente csharpier para que funcione ([914a037](https://github.com/DerivadaDX/nvim-config/commit/914a0373d17e3fa3f3ce91ec4dca1f4319394bf4))
+* **lualine:** cambio de orden entre branch y sync_status ([f67333d](https://github.com/DerivadaDX/nvim-config/commit/f67333d8f23ae959945778d5ed6e1488f85452ea))
+* **neotest:** corrección de carga dinámica de adapater en función del tipo de proyecto ([f5d36fc](https://github.com/DerivadaDX/nvim-config/commit/f5d36fcd065bf130a6705a92fc24c4efff1cbc90))
+* **nvim-lspconfig:** corrección de error al cargar la config de los lsp desde sus archivos ([#12](https://github.com/DerivadaDX/nvim-config/issues/12)) ([21b831b](https://github.com/DerivadaDX/nvim-config/commit/21b831b2ad4d9679823ade8ed29fca20fec360f6))
