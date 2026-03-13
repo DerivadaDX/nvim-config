@@ -14,13 +14,13 @@ return {
     sections = {
       lualine_a = { 'mode' },
       lualine_b = {
+        'branch',
         {
           git_utils.get_sync_status,
           cond = function()
             return vim.fn.isdirectory('.git') ~= 0
           end,
         },
-        'branch',
         {
           'diff',
           symbols = {
