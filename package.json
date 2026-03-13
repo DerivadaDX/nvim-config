@@ -1,0 +1,13 @@
+{
+  "name": "nvim-config",
+  "version": "2.0.0",
+  "description": "Mi configuración de Neovim",
+  "private": true,
+  "author": "DerivadaDX",
+  "scripts": {
+    "version": "standard-version --skip.commit=true --skip.tag=true"
+  },
+  "devDependencies": {
+    "standard-version": "^9.5.0"
+  }
+}
