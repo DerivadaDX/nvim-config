@@ -7,6 +7,25 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
 - **Administrador de plugins**: [lazy.nvim](https://github.com/folke/lazy.nvim).
 - CLI de tree-sitter: `npm install -g tree-sitter-cli`.
 
+## Instalación local
+
+Este repo incluye un instalador para recrear la ruta esperada por Neovim:
+
+```bash
+./install.sh
+```
+
+El script:
+
+- crea `~/.config` si hace falta
+- si `~/.config/nvim` ya apunta a este repo, no hace cambios
+- si `~/.config/nvim` existe como archivo o directorio real, lo renombra a `~/.config/nvim.bkp`
+- si `~/.config/nvim.bkp` ya existe, aborta para no pisar backups previos
+- crea el symlink `~/.config/nvim -> <repo>`
+
+Si `~/.config/nvim` ya es un symlink a otro destino, también aborta para evitar reemplazar una configuración ajena por
+error.
+
 ## Estructura
 
 - `init.lua`: Archivo principal de configuración que carga los módulos.
@@ -16,9 +35,9 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
   - `plugins/`: Subdirectorio dedicado a los plugins. Cada archivo contiene configuración para un plugin específico.
 
 ```plaintext
-nvim/
+.
 ├── init.lua
-├── lua/
+└── lua/
     ├── commands/
     │   ├── un-command.lua
     │   ├── otro-command.lua
@@ -27,7 +46,7 @@ nvim/
     │   ├── keymaps.lua
     │   ├── lazy.lua
     │   ├── options.lua
-    ├── plugins/
+    └── plugins/
         ├── nombre-de-un-plugin/
         │   ├── init.lua
         │   ├── algo-de-este-plugin.lua
@@ -47,4 +66,3 @@ nvim/
 - `keymaps.lua`: Configuración de atajos de teclado.
 - `lazy.lua`: Configuración del gestor de plugins Lazy.nvim.
 - `options.lua`: Configuración general de Neovim.
-
