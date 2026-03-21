@@ -1,5 +1,5 @@
-local git_utils = require('plugins.lualine-nvim.git-utils')
-local macro_recording = require('plugins.lualine-nvim.macro-recording')
+local git_utils = require('plugins.lualine_nvim.git_utils')
+local macro_recording = require('plugins.lualine_nvim.macro_recording')
 local icons = LazyVim.config.icons
 
 return {

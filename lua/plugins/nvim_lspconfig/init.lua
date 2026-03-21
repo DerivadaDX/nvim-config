@@ -1,4 +1,4 @@
-local servers_utils = require('plugins.nvim-lspconfig.servers-utils')
+local servers_utils = require('plugins.nvim_lspconfig.servers_utils')
 
 return {
   'neovim/nvim-lspconfig',

@@ -2,7 +2,7 @@ local scan = require('plenary.scandir')
 
 local M = {}
 
-M.servers_path = 'plugins.nvim-lspconfig.servers'
+M.servers_path = 'plugins.nvim_lspconfig.servers'
 
 function M.get_servers()
   local servers = {}
