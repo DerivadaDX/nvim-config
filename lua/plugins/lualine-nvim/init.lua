@@ -1,4 +1,5 @@
 local git_utils = require('plugins.lualine-nvim.git-utils')
+local macro_recording = require('plugins.lualine-nvim.macro-recording')
 local icons = LazyVim.config.icons
 
 return {
@@ -12,7 +13,7 @@ return {
       theme = 'iceberg_dark',
     },
     sections = {
-      lualine_a = { 'mode' },
+      lualine_a = { 'mode', macro_recording.get_status },
       lualine_b = {
         'branch',
         {
