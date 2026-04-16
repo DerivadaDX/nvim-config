@@ -18,18 +18,22 @@ vim.api.nvim_create_autocmd({ 'BufWinEnter' }, {
   end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'cs',
+vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
+  pattern = { '*.cs', '*.csproj', '*.sln' },
   callback = function()
     vim.keymap.set('n', '<leader>cb', function()
-      vim.notify('Building...', vim.log.levels.INFO)
+      local cwd = vim.fn.getcwd()
 
-      vim.system({ 'dotnet', 'build' }, { cwd = vim.fn.getcwd(), text = true }, function(result)
-        if result.code == 0 then
-          vim.notify('Build successful!', vim.log.levels.INFO)
-        else
-          vim.notify('Build failed!\n' .. result.stdout, vim.log.levels.ERROR)
-        end
+      vim.notify('Building in: ' .. cwd, vim.log.levels.INFO)
+
+      vim.system({ 'dotnet', 'build' }, { cwd = cwd, text = true }, function(result)
+        vim.schedule(function()
+          if result.code == 0 then
+            vim.notify('Build successful!', vim.log.levels.INFO)
+          else
+            vim.notify('Build failed!\n' .. result.stdout, vim.log.levels.ERROR)
+          end
+        end)
       end)
     end, { buffer = true, desc = 'Build' })
   end,
