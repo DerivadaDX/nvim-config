@@ -5,6 +5,7 @@ return {
       cs = { 'csharpier' },
       go = { 'goimports' },
       javascript = { 'prettier' },
+      shell = { 'shfmt' },
       typescript = { 'prettier' },
     },
     formatters = {
@@ -26,6 +27,9 @@ return {
 
           return found ~= nil and vim.fn.executable(found) == 1
         end,
+      },
+      shfmt = {
+        prepend_args = { '-i', '2', '-ci' },
       },
     },
   },
