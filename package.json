@@ -5,9 +5,9 @@
   "private": true,
   "author": "DerivadaDX",
   "scripts": {
-    "version": "standard-version --skip.commit=true --skip.tag=true"
+    "version": "commit-and-tag-version --skip.commit --skip.tag"
   },
   "devDependencies": {
-    "standard-version": "^9.5.0"
+    "commit-and-tag-version": "^12.6.0"
   }
 }
