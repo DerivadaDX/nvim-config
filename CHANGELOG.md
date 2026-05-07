@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.0](https://github.com/DerivadaDX/nvim-config/compare/v2.1.0...v2.2.0) (2026-05-07)
+
+
+### Features
+
+* **autocmds:** se amplió autocmd de build para archivos dotnet ([1f2ae70](https://github.com/DerivadaDX/nvim-config/commit/1f2ae701963720c9ce68d2d7f10affc90bd927bd))
+* **conform:** se agregó uso de prettier para javascript y typescript ([57b3d75](https://github.com/DerivadaDX/nvim-config/commit/57b3d75d71690307b69deeeb1b0d5266b99de792))
+* **conform:** se configura sangría de shfmt ([42d3902](https://github.com/DerivadaDX/nvim-config/commit/42d39027b839e00616a1bbf6e738fe251ebe5505))
+* **lualine:** se agregó indicador de grabado de macro ([c72dfa9](https://github.com/DerivadaDX/nvim-config/commit/c72dfa97e77a0f730935b1ceb4e7f8d6b2174356))
+* **options:** se deshabilita autoformateo ([cc54d79](https://github.com/DerivadaDX/nvim-config/commit/cc54d7961f8d26a3efb40ce146741564f0d11837))
+* **setup:** se agregó script de instalación local ([e888571](https://github.com/DerivadaDX/nvim-config/commit/e888571127db3560bc4818251084580c63636c6c))
+
 ## [2.1.0](https://github.com/DerivadaDX/nvim-config/compare/v2.0.0...v2.1.0) (2026-03-13)
 
 
