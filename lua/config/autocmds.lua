@@ -38,3 +38,12 @@ vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
     end, { buffer = true, desc = 'Build' })
   end,
 })
+
+vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
+  pattern = '*.tex',
+  callback = function()
+    vim.keymap.set('n', '<leader>cb', function()
+      vim.cmd('CompilarPdf')
+    end, { buffer = true, desc = 'Compilar PDF' })
+  end,
+})

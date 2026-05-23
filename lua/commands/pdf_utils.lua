@@ -1,4 +1,4 @@
-local PATH_SEPARATOR = package.config:sub(1, 1) -- Cache the separator at module level
+local PATH_SEPARATOR = package.config:sub(1, 1)
 
 local function path_join(...)
   local result = ''
@@ -22,26 +22,34 @@ end
 local function compilar_pdf_de_archivo_actual()
   local extension = vim.fn.expand('%:e')
   if extension ~= 'tex' then
-    print('El archivo actual no es un archivo .tex')
+    vim.notify('El archivo actual no es un archivo .tex', vim.log.levels.WARN)
+    return
+  end
+
+  local compiler_executable = 'latexmk'
+  if vim.fn.executable(compiler_executable) ~= 1 then
+    vim.notify('No se encontró el ejecutable para compilar PDF: ' .. compiler_executable, vim.log.levels.ERROR)
     return
   end
 
   local output_directory = get_output_directory()
   local fullpath = vim.fn.expand('%')
   local cmd = string.format(
-    'latexmk -pdf -interaction=nonstopmode -outdir=%s %s',
+    '%s -pdf -interaction=nonstopmode -outdir=%s %s',
+    compiler_executable,
     vim.fn.shellescape(output_directory),
     vim.fn.shellescape(fullpath)
   )
 
+  vim.notify('Compilando PDF...', vim.log.levels.INFO)
   vim.fn.execute('!' .. cmd)
-  print('Archivo compilado en: ' .. output_directory)
+  vim.notify('Archivo compilado en: ' .. output_directory, vim.log.levels.INFO)
 end
 
 local function ver_pdf_de_archivo_actual()
   local extension = vim.fn.expand('%:e')
   if extension ~= 'tex' then
-    print('El archivo actual no es un archivo .tex')
+    vim.notify('El archivo actual no es un archivo .tex', vim.log.levels.WARN)
     return
   end
 
@@ -56,7 +64,7 @@ local function ver_pdf_de_archivo_actual()
   local cmd = string.format('%s --incognito %s', browser_executable, vim.fn.shellescape(filepath))
 
   vim.fn.system(cmd)
-  print('PDF abierto en Brave...')
+  vim.notify('PDF abierto en Brave...', vim.log.levels.INFO)
 end
 
 vim.api.nvim_create_user_command('CompilarPdf', compilar_pdf_de_archivo_actual, {})
