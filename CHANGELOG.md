@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.3.0](https://github.com/DerivadaDX/nvim-config/compare/v2.2.0...v2.3.0) (2026-05-23)
+
+
+### Features
+
+* **pdf-utils:** mejora de logs en compilación ([17c5aec](https://github.com/DerivadaDX/nvim-config/commit/17c5aec4bc39685d6c0a9144f653970c098a0c98))
+* **pdf-utils:** uso de app default para pdfs en VerPdf ([62ea9f7](https://github.com/DerivadaDX/nvim-config/commit/62ea9f7f4b4d758bf91824bd4d4ac9e3d50f19a5))
+
 ## [2.2.0](https://github.com/DerivadaDX/nvim-config/compare/v2.1.0...v2.2.0) (2026-05-07)
 
 
