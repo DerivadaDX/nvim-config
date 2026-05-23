@@ -58,7 +58,7 @@ error.
 ### PDF Utils
 
 - `:CompilarPdf`: Compila a PDF el documento LaTeX actual.
-- `:VerPdf`: Abre el PDF del documento actual en una ventana de Brave en incógnito.
+- `:VerPdf`: Abre el PDF del documento actual en la aplicación por defecto del SO.
 
 ## Opciones
 

@@ -19,6 +19,29 @@ local function get_output_directory()
   return path
 end
 
+local function abrir_pdf(filepath)
+  local output
+  local is_windows = vim.fn.has('win32') == 1
+  if is_windows then
+    output = vim.fn.system({ 'cmd', '/c', 'start', '', filepath })
+  else
+    local opener_executable = 'xdg-open'
+    if vim.fn.executable(opener_executable) ~= 1 then
+      vim.notify('No se encontró el ejecutable para abrir PDF: ' .. opener_executable, vim.log.levels.ERROR)
+      return
+    end
+
+    output = vim.fn.system({ opener_executable, filepath })
+  end
+
+  if vim.v.shell_error ~= 0 then
+    vim.notify('No se pudo abrir el PDF: ' .. output, vim.log.levels.ERROR)
+    return
+  end
+
+  vim.notify('PDF abierto: ' .. filepath, vim.log.levels.INFO)
+end
+
 local function compilar_pdf_de_archivo_actual()
   local extension = vim.fn.expand('%:e')
   if extension ~= 'tex' then
@@ -53,18 +76,15 @@ local function ver_pdf_de_archivo_actual()
     return
   end
 
-  local browser_executable = 'brave-browser'
-  if vim.fn.executable(browser_executable) ~= 1 then
-    browser_executable = 'brave'
-  end
-
   local output_directory = get_output_directory()
   local filename = vim.fn.expand('%:t:r') .. '.pdf'
   local filepath = path_join(output_directory, filename)
-  local cmd = string.format('%s --incognito %s', browser_executable, vim.fn.shellescape(filepath))
+  if vim.fn.filereadable(filepath) ~= 1 then
+    vim.notify('No existe el PDF: ' .. filepath, vim.log.levels.ERROR)
+    return
+  end
 
-  vim.fn.system(cmd)
-  vim.notify('PDF abierto en Brave...', vim.log.levels.INFO)
+  abrir_pdf(filepath)
 end
 
 vim.api.nvim_create_user_command('CompilarPdf', compilar_pdf_de_archivo_actual, {})
