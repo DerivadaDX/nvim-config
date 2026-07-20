@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.4.0](https://github.com/DerivadaDX/nvim-config/compare/v2.3.0...v2.4.0) (2026-07-20)
+
+
+### Features
+
+* **plugins:** deshabilitación de extra ai.copilot y desinstalación de copilot.lua ([83f1dfd](https://github.com/DerivadaDX/nvim-config/commit/83f1dfdb4c724069c987d8606392cfdb2dd5c9d1))
+
 ## [2.3.0](https://github.com/DerivadaDX/nvim-config/compare/v2.2.0...v2.3.0) (2026-05-23)
 
 
