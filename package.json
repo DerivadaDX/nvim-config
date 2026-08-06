@@ -5,7 +5,7 @@
   "private": true,
   "author": "DerivadaDX",
   "scripts": {
-    "release": "bash ./release.sh",
+    "release": "bash ./tools/release.sh",
     "version": "commit-and-tag-version --skip.commit --skip.tag"
   },
   "devDependencies": {
