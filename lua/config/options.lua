@@ -34,3 +34,4 @@ local spellfile = vim.fn.has('win32') == 1 and 'D:/Media/Docs/spell/es.utf-8.add
 
 vim.opt.spellfile = spellfile
 vim.opt.spelllang = { 'en', 'es' }
+vim.opt.spell = true
