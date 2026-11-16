@@ -29,7 +29,7 @@ vim.opt.colorcolumn = '120'
 vim.opt.listchars = { space = '·', tab = '→ ', trail = '·' }
 
 -- Configuración de spellcheck
-local spellfile = vim.fn.has('win32') == 1 and 'D:/Media/Docs/spell/es.utf-8.add'
+local spellfile = vim.g.is_windows and 'D:/Media/Docs/spell/es.utf-8.add'
   or vim.fn.expand('~/Drives/Datos/Media/Docs/spell/es.utf-8.add')
 
 vim.opt.spellfile = spellfile

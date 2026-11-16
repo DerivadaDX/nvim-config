@@ -45,8 +45,7 @@ return {
       words = { enabled = true },
     }
 
-    local is_windows = vim.fn.has('win32') == 1
-    if is_windows then
+    if vim.g.is_windows then
       options.terminal.shell = 'C:\\PROGRA~1\\Git\\bin\\bash.exe'
     end
 

@@ -21,8 +21,7 @@ end
 
 local function abrir_pdf(filepath)
   local output
-  local is_windows = vim.fn.has('win32') == 1
-  if is_windows then
+  if vim.g.is_windows then
     output = vim.fn.system({ 'cmd', '/c', 'start', '', filepath })
   else
     local opener_executable = 'xdg-open'
