@@ -46,7 +46,7 @@ return {
     }
 
     if vim.g.is_windows then
-      options.terminal.shell = 'C:\\PROGRA~1\\Git\\bin\\bash.exe'
+      options.terminal.shell = { 'pwsh', '-NoLogo' }
     end
 
     return options
