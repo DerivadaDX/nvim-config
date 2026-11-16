@@ -3,7 +3,7 @@ return {
   opts = {
     formatters_by_ft = {
       cs = { 'csharpier' },
-      go = { 'goimports' },
+      go = not vim.g.is_windows and { 'goimports' } or nil,
       javascript = { 'prettier' },
       shell = { 'shfmt' },
       typescript = { 'prettier' },

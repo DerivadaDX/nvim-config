@@ -10,7 +10,7 @@ function M.get_servers()
 
   for _, file in ipairs(files) do
     local server = file:gsub('\\', '/'):match('([^/]+)%.lua$')
-    if server then
+    if server and not (server == 'gopls' and vim.g.is_windows) then
       local ok, config = pcall(require, M.servers_path .. '.' .. server)
       if ok and type(config) == 'table' then
         servers[server] = config

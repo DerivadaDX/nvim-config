@@ -1,7 +1,7 @@
 return {
   'nvim-neotest/neotest',
   dependencies = {
-    'fredrikaverpil/neotest-golang',
+    { 'fredrikaverpil/neotest-golang', enabled = not vim.g.is_windows },
     'Nsidorenco/neotest-vstest',
   },
   opts = function(_, opts)
@@ -18,6 +18,9 @@ return {
       },
       {
         matches = function(path)
+          if vim.g.is_windows then
+            return false
+          end
           local go_mod_found = vim.fn.findfile('go.mod', path .. ';') ~= ''
           return go_mod_found
         end,

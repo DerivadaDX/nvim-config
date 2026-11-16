@@ -5,10 +5,10 @@ return {
       'clangd',
       'cssls',
       'emmet_ls',
-      'gopls',
       'html',
       'lua_ls',
       'ts_ls',
+      not vim.g.is_windows and 'gopls' or nil,
     },
   },
 }
