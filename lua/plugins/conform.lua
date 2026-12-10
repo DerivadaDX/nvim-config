@@ -2,18 +2,12 @@ return {
   'stevearc/conform.nvim',
   opts = {
     formatters_by_ft = {
-      cs = { 'csharpier' },
       go = not vim.g.is_windows and { 'goimports' } or nil,
       javascript = { 'prettier' },
       shell = { 'shfmt' },
       typescript = { 'prettier' },
     },
     formatters = {
-      csharpier = {
-        command = 'csharpier',
-        args = { 'format' },
-        stdin = true,
-      },
       prettier = {
         condition = function(_, ctx)
           if vim.fn.executable('prettier') == 1 then

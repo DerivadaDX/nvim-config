@@ -6,6 +6,8 @@ Este repositorio contiene mi configuración de Neovim. A continuación se descri
 
 - **Administrador de plugins**: [lazy.nvim](https://github.com/folke/lazy.nvim).
 - CLI de tree-sitter: `npm install -g tree-sitter-cli`.
+- C# (solo Linux): .NET SDK y `dotnet tool install -g EasyDotnet`, con `~/.dotnet/tools` en el `PATH`. El servidor
+  Roslyn (`roslyn-language-server`) lo instala `easy-dotnet.nvim` automáticamente.
 
 ## Instalación local
 
