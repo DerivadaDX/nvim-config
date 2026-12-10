@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.0.0](https://github.com/DerivadaDX/nvim-config/compare/v2.4.0...v3.0.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **lsp:** deshabilitación de herramientas de go en windows
+* **csharp:** reemplazo de omnisharp por easy-dotnet con roslyn en linux
+* **terminal:** uso de powershell 7 en las terminales de windows
+
+### Features
+
+* **csharp:** reemplazo de omnisharp por easy-dotnet con roslyn en linux ([fbdbf36](https://github.com/DerivadaDX/nvim-config/commit/fbdbf3637ea6a44ceb15f97da070e0393546a082))
+* **lsp:** deshabilitación de herramientas de go en windows ([b8076fa](https://github.com/DerivadaDX/nvim-config/commit/b8076fa623a508e1a5ca4d3b40e2db66a4fa8e79))
+* **options:** activación predeterminada de la corrección ortográfica ([f656c40](https://github.com/DerivadaDX/nvim-config/commit/f656c406ec86034faa93a8a464b0cb6e69164661))
+* **terminal:** uso de powershell 7 en las terminales de windows ([5cfa4c3](https://github.com/DerivadaDX/nvim-config/commit/5cfa4c37c9a15f046f3a1e8ecc32bd3c1fc28bd4))
+
+### Bug Fixes
+
+* **compiler:** seleccionar gcc para tree-sitter en windows ([6980228](https://github.com/DerivadaDX/nvim-config/commit/6980228330db112c1922bf7d04b04f3b7c457e55))
+* **spell:** usar el diccionario de la unidad z en windows ([4d1ab9a](https://github.com/DerivadaDX/nvim-config/commit/4d1ab9a29d1e08fb9f291d4fa89009e1a5ad2109))
+* **terminal:** resolución de powershell y normalización de directorios en windows ([562cdd4](https://github.com/DerivadaDX/nvim-config/commit/562cdd4fe9c54685057ef0424910f396b9e5e8b4))
 ## [2.4.0](https://github.com/DerivadaDX/nvim-config/compare/v2.3.0...v2.4.0) (2026-07-20)
 
 
