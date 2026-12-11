@@ -5,7 +5,7 @@
   "catppuccin": { "branch": "main", "commit": "edefef779ab08ce1a4a404713e3012b0d202bd35" },
   "clangd_extensions.nvim": { "branch": "main", "commit": "78c2ecd659d54972be17aa6ba2deac3c53223b80" },
   "conform.nvim": { "branch": "master", "commit": "a4938f667f36de219b97becb363c6d2296150ef2" },
-  "easy-dotnet.nvim": { "branch": "main", "commit": "775a0771b041a327b91bd032409d72c51964ef12" },
+  "easy-dotnet.nvim": { "branch": "main", "commit": "c07022c2eec97dc0053759256cc0d6c460430f65" },
   "flash.nvim": { "branch": "main", "commit": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a" },
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
   "fzf-lua": { "branch": "main", "commit": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf" },

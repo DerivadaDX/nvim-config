@@ -17,21 +17,7 @@ return {
           return #dotnet_root > 0
         end,
         adapter = function()
-          local adapter = require('easy-dotnet.neotest')
-
-          -- easy-dotnet solo mapea carpetas de proyecto o con nombre de namespace. Para otras carpetas (por ejemplo,
-          -- `tests/`) envía la ruta como nodo y el servidor nunca ejecuta nada. Devolver nil hace que neotest
-          -- ejecute los hijos por separado.
-          return setmetatable({
-            build_spec = function(args)
-              local spec = adapter.build_spec(args)
-              local position = args.tree:data()
-              if spec and position.type == 'dir' and spec.context.node_id == position.id then
-                return nil
-              end
-              return spec
-            end,
-          }, { __index = adapter })
+          return require('easy-dotnet.neotest')
         end,
       },
       {
