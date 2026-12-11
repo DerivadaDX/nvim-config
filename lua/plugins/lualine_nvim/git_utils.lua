@@ -1,62 +1,74 @@
-local Job = require('plenary.job')
-
 local TTL_SECONDS = 10
 local SYMBOLS = {
   unpulled = '⤓',
   unpushed = '⤒',
   error = '✗',
   no_remote = '⤒⤒',
+  loading = '󰔟',
 }
 
 local cache = {
-  status = nil,
+  status = SYMBOLS.loading,
   last_update = 0,
+  is_refreshing = false,
 }
 
-local function get_current_branch()
-  local result = nil
-  local job = Job:new({
-    command = 'git',
-    args = { 'branch', '--show-current' },
-    on_exit = function(j)
-      local output = j:result()
-      result = output[1]
-    end,
-  })
-  job:sync()
-  return result
+local function finish_refresh(status)
+  cache.status = status
+  cache.last_update = os.time()
+  cache.is_refreshing = false
 end
 
-local function has_remote_branch(branch)
-  local result = nil
-  local job = Job:new({
-    command = 'git',
-    args = { 'rev-parse', '--verify', 'origin/' .. branch },
-    on_exit = function(j)
-      result = j.code == 0
-    end,
-  })
-  job:sync()
-  return result
-end
-
-local function run_git_command(args)
-  local result = nil
-  local job = Job:new({
-    command = 'git',
-    args = args,
-    on_exit = function(j)
-      local output = j:result()
-      result = tonumber(output[1]) or 0
-    end,
-  })
-  job:sync()
-  return result
+local function run_git(args, on_done)
+  local command = vim.list_extend({ 'git' }, args)
+  local scheduled_on_done = vim.schedule_wrap(on_done)
+  local spawned = pcall(vim.system, command, { text = true }, scheduled_on_done)
+  if not spawned then
+    finish_refresh(SYMBOLS.error)
+  end
 end
 
 local function build_sync_status(unpulled, unpushed)
   local status = string.format('%s%d %s%d', SYMBOLS.unpulled, unpulled, SYMBOLS.unpushed, unpushed)
   return status
+end
+
+local function count_commits(origin_branch)
+  run_git({ 'rev-list', '--left-right', '--count', 'HEAD...' .. origin_branch }, function(result)
+    local unpushed, unpulled = (result.stdout or ''):match('^(%d+)%s+(%d+)')
+    local command_succeeded = result.code == 0 and unpushed ~= nil
+
+    if command_succeeded then
+      local unpulled_count = tonumber(unpulled)
+      local unpushed_count = tonumber(unpushed)
+      local status = build_sync_status(unpulled_count, unpushed_count)
+      finish_refresh(status)
+    else
+      finish_refresh(SYMBOLS.error)
+    end
+  end)
+end
+
+local function check_remote_branch(branch)
+  local origin_branch = 'origin/' .. branch
+  run_git({ 'rev-parse', '--verify', '--quiet', origin_branch }, function(result)
+    local remote_exists = result.code == 0
+    if not remote_exists then
+      finish_refresh(SYMBOLS.no_remote)
+      return
+    end
+
+    count_commits(origin_branch)
+  end)
+end
+
+local function refresh_sync_status()
+  cache.is_refreshing = true
+
+  run_git({ 'branch', '--show-current' }, function(result)
+    local current_branch = vim.trim(result.stdout or '')
+    check_remote_branch(current_branch)
+  end)
 end
 
 local M = {}
@@ -65,33 +77,11 @@ function M.get_sync_status()
   local current_time = os.time()
   local cache_is_valid = current_time - cache.last_update <= TTL_SECONDS
 
-  if cache_is_valid then
-    return cache.status
+  if not cache_is_valid and not cache.is_refreshing then
+    refresh_sync_status()
   end
 
-  local current_branch = get_current_branch()
-  local remote_exists = has_remote_branch(current_branch)
-  local status
-
-  if not remote_exists then
-    status = SYMBOLS.no_remote
-  else
-    local origin_branch = 'origin/' .. current_branch
-    local unpulled = run_git_command({ 'rev-list', '--count', 'HEAD..' .. origin_branch })
-    local unpushed = run_git_command({ 'rev-list', '--count', origin_branch .. '..HEAD' })
-
-    local commands_succeeded = unpulled ~= nil and unpushed ~= nil
-    if commands_succeeded then
-      status = build_sync_status(unpulled, unpushed)
-    else
-      status = SYMBOLS.error
-    end
-  end
-
-  cache.status = status
-  cache.last_update = current_time
-
-  return status
+  return cache.status
 end
 
 return M
