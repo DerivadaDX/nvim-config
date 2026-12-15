@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.0](https://github.com/DerivadaDX/nvim-config/compare/v3.0.0...v4.0.0) (2026-12-15)
+
+### ⚠ BREAKING CHANGES
+
+* **commands:** eliminación de los alias de :wa
+
+### Features
+
+* **commands:** eliminación de los alias de :wa ([b584423](https://github.com/DerivadaDX/nvim-config/commit/b584423406435fdd337023928e18d86c7d471285))
 ## [3.0.0](https://github.com/DerivadaDX/nvim-config/compare/v2.4.0...v3.0.0) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES
