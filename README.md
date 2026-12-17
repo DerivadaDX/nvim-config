@@ -1,6 +1,16 @@
-# Configuración de Neovim
+<h1 align="center">Configuración de Neovim</h1>
 
-Este repositorio contiene mi configuración de Neovim. A continuación se describen los elementos principales.
+<p align="center">
+  <a href="https://github.com/DerivadaDX/nvim-config/tags">
+    <img src="https://img.shields.io/github/v/tag/DerivadaDX/nvim-config?label=version" alt="Versión de la configuración">
+  </a>
+</p>
+
+Mi configuración personal de Neovim, basada en LazyVim y escrita en Lua, adaptada a mi flujo de trabajo.
+
+<p align="center">
+  <img src="docs/nvim-config.webp" alt="Neovim con el explorador Neo-tree, código Lua y la barra de estado de Lualine">
+</p>
 
 ## Requisitos previos
 
