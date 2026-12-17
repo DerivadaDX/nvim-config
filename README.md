@@ -4,6 +4,9 @@
   <a href="https://github.com/DerivadaDX/nvim-config/tags">
     <img src="https://img.shields.io/github/v/tag/DerivadaDX/nvim-config?label=version" alt="Versión de la configuración">
   </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-green" alt="Licencia MIT">
+  </a>
 </p>
 
 Mi configuración personal de Neovim, basada en LazyVim y escrita en Lua, adaptada a mi flujo de trabajo.
