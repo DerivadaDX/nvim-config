@@ -49,6 +49,25 @@ El script:
 Si `~/.config/nvim` ya es un symlink a otro destino, también aborta para evitar reemplazar una configuración ajena por
 error.
 
+### Restaurar la configuración anterior
+
+Si el instalador generó un respaldo en `~/.config/nvim.bkp`, se puede restaurar la configuración anterior cerrando Neovim y ejecutando los siguientes comandos.
+
+Antes de continuar, comprobar que `~/.config/nvim` sea un enlace simbólico a este repositorio y que exista el respaldo:
+
+```bash
+ls -ld ~/.config/nvim ~/.config/nvim.bkp
+```
+
+Eliminar el enlace simbólico y restaurar el respaldo:
+
+```bash
+unlink ~/.config/nvim
+mv ~/.config/nvim.bkp ~/.config/nvim
+```
+
+Este procedimiento no elimina el repositorio ni los datos de los plugins instalados.
+
 ## Atajos de teclado
 
 La tecla `<leader>` corresponde a la barra espaciadora. Se conservan la mayoría de los [atajos predeterminados de LazyVim](https://www.lazyvim.org/keymaps).
