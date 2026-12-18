@@ -49,6 +49,19 @@ El script:
 Si `~/.config/nvim` ya es un symlink a otro destino, también aborta para evitar reemplazar una configuración ajena por
 error.
 
+## Atajos de teclado
+
+La tecla `<leader>` corresponde a la barra espaciadora. Se conservan la mayoría de los [atajos predeterminados de LazyVim](https://www.lazyvim.org/keymaps).
+
+| Atajo | Acción |
+| --- | --- |
+| `Ctrl+D` | Iniciar el reemplazo interactivo de la palabra actual o del texto seleccionado. Se busca imitar `Ctrl+D` de VS Code, pero sin crear múltiples cursores. |
+| `<leader>N` | Mostrar los comandos de .NET (Linux). |
+| `<leader>db` | **Debug:** agregar o quitar un breakpoint. |
+| `<leader>dc` | **Debug:** ejecutar hasta el cursor. |
+| `<leader>dd` | **Debug:** avanzar sin entrar en la función. |
+| `<leader>dD` | **Debug:** iniciar o continuar la ejecución. |
+
 ## Estructura
 
 - `init.lua`: Archivo principal de configuración que carga los módulos.
