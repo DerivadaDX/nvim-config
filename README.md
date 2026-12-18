@@ -17,10 +17,18 @@ Mi configuración personal de Neovim, basada en LazyVim y escrita en Lua, adapta
 
 ## Requisitos previos
 
-- **Administrador de plugins**: [lazy.nvim](https://github.com/folke/lazy.nvim).
-- CLI de tree-sitter: `npm install -g tree-sitter-cli`.
-- C# (solo Linux): .NET SDK y `dotnet tool install -g EasyDotnet`, con `~/.dotnet/tools` en el `PATH`. El servidor
-  Roslyn (`roslyn-language-server`) lo instala `easy-dotnet.nvim` automáticamente.
+- [Neovim](https://neovim.io/) 0.12.0 o superior.
+- [Git](https://git-scm.com/) y [LazyGit](https://github.com/jesseduffield/lazygit).
+- [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) 0.26.1 o superior.
+- Un compilador de C, `tar` y `curl` disponibles en el `PATH`.
+- Una [Nerd Font](https://www.nerdfonts.com/) para visualizar los íconos.
+- **Windows:** PowerShell 7 para la terminal integrada.
+- **Go (Linux):** Go SDK.
+- **C# (Linux):** .NET SDK y EasyDotnet (`dotnet tool install -g EasyDotnet`), con `~/.dotnet/tools` en el `PATH`.
+  El servidor Roslyn (`roslyn-language-server`) lo instala `easy-dotnet.nvim` automáticamente.
+- **LaTeX:** `latexmk` para compilar archivos PDF.
+
+El administrador de plugins [lazy.nvim](https://github.com/folke/lazy.nvim) se instala automáticamente al iniciar Neovim por primera vez.
 
 ## Instalación local
 
@@ -40,6 +48,38 @@ El script:
 
 Si `~/.config/nvim` ya es un symlink a otro destino, también aborta para evitar reemplazar una configuración ajena por
 error.
+
+### Restaurar la configuración anterior
+
+Si el instalador generó un respaldo en `~/.config/nvim.bkp`, se puede restaurar la configuración anterior cerrando Neovim y ejecutando los siguientes comandos.
+
+Antes de continuar, comprobar que `~/.config/nvim` sea un enlace simbólico a este repositorio y que exista el respaldo:
+
+```bash
+ls -ld ~/.config/nvim ~/.config/nvim.bkp
+```
+
+Eliminar el enlace simbólico y restaurar el respaldo:
+
+```bash
+unlink ~/.config/nvim
+mv ~/.config/nvim.bkp ~/.config/nvim
+```
+
+Este procedimiento no elimina el repositorio ni los datos de los plugins instalados.
+
+## Atajos de teclado
+
+La tecla `<leader>` corresponde a la barra espaciadora. Se conservan la mayoría de los [atajos predeterminados de LazyVim](https://www.lazyvim.org/keymaps).
+
+| Atajo | Acción |
+| --- | --- |
+| `Ctrl+D` | Iniciar el reemplazo interactivo de la palabra actual o del texto seleccionado. Se busca imitar `Ctrl+D` de VS Code, pero sin crear múltiples cursores. |
+| `<leader>N` | Mostrar los comandos de .NET (Linux). |
+| `<leader>db` | **Debug:** agregar o quitar un breakpoint. |
+| `<leader>dc` | **Debug:** ejecutar hasta el cursor. |
+| `<leader>dd` | **Debug:** avanzar sin entrar en la función. |
+| `<leader>dD` | **Debug:** iniciar o continuar la ejecución. |
 
 ## Estructura
 
